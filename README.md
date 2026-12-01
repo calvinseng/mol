@@ -31,14 +31,14 @@ Set up like Jarbarlar, on the same dev6 server (172.105.125.227). Code goes up t
 
 Already done locally:
 - the git repo, with remote `git@github.com:calvinseng/mol.git`;
-- the SSH alias `mol` in `~/.ssh/config`, using `~/.ssh/memoriesoflife_ed25519`;
+- the SSH alias `mol` in `~/.ssh/config`, using the same Mac key as Jarbarlar (`~/.ssh/jarbarlar_ed25519`);
 - the deploy key `~/.ssh/memoriesoflife_deploy_ed25519` for GitHub Actions;
 - `dev/.staging.env`.
 
-**One-time setup**
+**One-time setup** (done on 1 Dec 2026 except step 4, the GitHub secrets)
 1. GitHub repo: `calvinseng/mol`.
 2. SpinupWP site `mol.dev6.calvinseng.com` (plain WordPress, HTTPS). The site user is assumed to be `mol`; if it's different, change `User` in the `mol` entry of `~/.ssh/config` and the `SSH_USER` secret.
-3. Add both `memoriesoflife_ed25519.pub` and `memoriesoflife_deploy_ed25519.pub` to the site user's `~/.ssh/authorized_keys`.
+3. ✅ The deploy key `memoriesoflife_deploy_ed25519.pub` is in `mol`'s `~/.ssh/authorized_keys`.
 4. Add these repo secrets:
    - `SSH_HOST` = `172.105.125.227`
    - `SSH_USER` = `mol`
