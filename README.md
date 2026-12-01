@@ -25,32 +25,32 @@ docker compose exec -T cli wp eval-file /import/dev/scripts/setup.php    # again
 
 `build_catalogue.py` is where product names, categories, prices and descriptions live. It crops the jewellery tiles out of the priced brochure, squares every product photo (pads studio shots, centre-crops scene shots) and trims the spec captions off the hero photos.
 
-## Staging: https://memoriesoflife.dev6.calvinseng.com (SpinupWP)
+## Staging: https://mol.dev6.calvinseng.com (SpinupWP)
 
 Set up like Jarbarlar, on the same dev6 server (172.105.125.227). Code goes up through git. The database and uploads go up **once**; after that, staging is where content gets edited.
 
 Already done locally:
-- the git repo, with remote `git@github.com:calvinseng/memories-of-life.git`;
-- the SSH alias `memoriesoflife` in `~/.ssh/config`, using `~/.ssh/memoriesoflife_ed25519`;
+- the git repo, with remote `git@github.com:calvinseng/mol.git`;
+- the SSH alias `mol` in `~/.ssh/config`, using `~/.ssh/memoriesoflife_ed25519`;
 - the deploy key `~/.ssh/memoriesoflife_deploy_ed25519` for GitHub Actions;
 - `dev/.staging.env`.
 
 **One-time setup**
-1. Create a private, empty GitHub repo `calvinseng/memories-of-life`, then `git push -u origin main`.
-2. In SpinupWP, create a plain WordPress site for `memoriesoflife.dev6.calvinseng.com` with HTTPS and site user `memoriesoflife`. Don't use SpinupWP's Git option.
+1. GitHub repo: `calvinseng/mol`.
+2. SpinupWP site `mol.dev6.calvinseng.com` (plain WordPress, HTTPS). The site user is assumed to be `mol`; if it's different, change `User` in the `mol` entry of `~/.ssh/config` and the `SSH_USER` secret.
 3. Add both `memoriesoflife_ed25519.pub` and `memoriesoflife_deploy_ed25519.pub` to the site user's `~/.ssh/authorized_keys`.
 4. Add these repo secrets:
    - `SSH_HOST` = `172.105.125.227`
-   - `SSH_USER` = `memoriesoflife`
+   - `SSH_USER` = `mol`
    - `SSH_KEY` = the contents of `~/.ssh/memoriesoflife_deploy_ed25519`
    - `SSH_KNOWN_HOSTS` = the output of `ssh-keyscan 172.105.125.227`
-   - `SITE_PATH` = `/sites/memoriesoflife.dev6.calvinseng.com/files`
+   - `SITE_PATH` = `/sites/mol.dev6.calvinseng.com/files`
 5. Push the code:
    - `dev/scripts/push-forme.sh` copies the Forme parent theme and forme-blocks;
    - run the **Deploy to staging** workflow, or push to `main`.
 6. Move the data:
    - run `dev/scripts/export-for-server.sh` locally;
-   - then `ssh memoriesoflife 'bash ~/mol-import/server-import.sh /sites/memoriesoflife.dev6.calvinseng.com/files'`.
+   - then `ssh mol 'bash ~/mol-import/server-import.sh /sites/mol.dev6.calvinseng.com/files'`.
 
    The import script:
    - backs up the staging database;
