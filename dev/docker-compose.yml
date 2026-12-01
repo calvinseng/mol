@@ -1,0 +1,40 @@
+name: memoriesoflife
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:latest
+    depends_on: [mysql]
+    ports:
+      - "8893:80"
+    environment: &wpenv
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes: &wpvols
+      - wp_data:/var/www/html
+      - ../../forme-refactor/forme-theme:/var/www/html/wp-content/themes/forme-theme:ro
+      - ../../forme-refactor/forme-blocks:/var/www/html/wp-content/plugins/forme-blocks:ro
+      - ../mol-child:/var/www/html/wp-content/themes/mol-child
+      - ..:/import:ro
+
+  cli:
+    image: wordpress:cli
+    depends_on: [mysql, wordpress]
+    user: "33:33"
+    environment: *wpenv
+    volumes: *wpvols
+    entrypoint: ["sh", "-c", "sleep infinity"]
+
+volumes:
+  mysql_data:
+  wp_data:

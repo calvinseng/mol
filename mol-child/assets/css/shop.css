@@ -1,0 +1,39 @@
+/* Cart / checkout / account — re-tint Forme's tokenised shop stylesheet for the dark theme. */
+body.woocommerce-checkout, body.woocommerce-cart, body.woocommerce-account, main.forme-shop.forme-shop, main.forme-shop .woocommerce-checkout, main.forme-shop .woocommerce-cart, main.forme-shop .woocommerce-account {
+	--forme-shop-bg: #161415;
+	--forme-shop-surface: #1d1a1b;
+	--forme-shop-ink: #f3efe8;
+	--forme-shop-muted: #a8a19a;
+	--forme-shop-line: rgba(243, 239, 232, .12);
+	--forme-shop-accent: #00b1c5;
+	--forme-shop-accent-tint: rgba(0, 177, 197, .08);
+	--forme-shop-shadow: none;
+}
+.forme-shop { max-width: 1180px; margin: 0 auto; }
+.forme-shop .woocommerce { font-size: 17px; }
+.forme-shop input.input-text, .forme-shop textarea, .forme-shop select, .forme-shop .select2-selection {
+	background: #1d1a1b !important; color: #f3efe8 !important; border: 1px solid rgba(243, 239, 232, .22) !important; border-radius: 0 !important;
+}
+.forme-shop .select2-selection__rendered { color: #f3efe8 !important; }
+.select2-dropdown { background: #1d1a1b !important; color: #f3efe8 !important; border-color: rgba(243, 239, 232, .22) !important; }
+#shipping_method label, .forme-shop .wc_payment_method label { font-family: 'EB Garamond', Georgia, serif !important; font-size: 17px !important; letter-spacing: 0 !important; text-transform: none !important; }
+.forme-shop .form-row label { font-family: 'Montserrat', sans-serif; font-size: 11px !important; letter-spacing: .16em; text-transform: uppercase; color: #d9d3ca !important; }
+.forme-shop h2, .forme-shop h3, .forme-shop #order_review_heading { font-family: 'Cinzel', Georgia, serif !important; font-weight: 400 !important; letter-spacing: .04em !important; text-transform: none !important; }
+.forme-shop .button, .forme-shop button.button, .forme-shop #place_order, .forme-shop .checkout-button {
+	background: #f3efe8 !important; color: #161415 !important; border-radius: 0 !important; font-family: 'Montserrat', sans-serif !important; font-weight: 600 !important; letter-spacing: .2em !important; text-transform: uppercase; font-size: 12px !important; min-height: 52px;
+}
+.forme-shop .button:hover, .forme-shop #place_order:hover, .forme-shop .checkout-button:hover { background: #aad5f2 !important; }
+.forme-shop table.shop_table img { background: #eeeae4; padding: 4px; mix-blend-mode: normal; }
+.forme-shop a:not(.button) { color: #f3efe8 !important; }
+.forme-shop a:not(.button):hover { color: #aad5f2 !important; }
+.forme-shop table.shop_table th, .forme-shop table.shop_table td { color: #f3efe8; border-color: rgba(243, 239, 232, .1) !important; }
+.forme-shop.forme-shop table.shop_table { background: #1d1a1b !important; border-radius: 0 !important; }
+.forme-shop #payment, .forme-shop #payment .payment_box { background: #1d1a1b !important; color: #a8a19a !important; border-radius: 0 !important; }
+.forme-shop #payment .payment_box::before { border-bottom-color: #1d1a1b !important; }
+.forme-shop .woocommerce-info, .forme-shop .woocommerce-message { color: #f3efe8 !important; background: #1d1a1b !important; border-radius: 0 !important; }
+.forme-shop .wc-item-meta, .forme-shop .variation { font-size: 15px; color: #a8a19a; font-style: italic; }
+.forme-shop .quantity .qty { background: transparent !important; color: #f3efe8 !important; border: 1px solid rgba(243, 239, 232, .22) !important; border-radius: 0 !important; }
+
+.forme-shop.forme-shop #place_order { background: #f3efe8 !important; color: #161415 !important; border: 0 !important; border-radius: 0 !important; }
+.forme-shop.forme-shop #place_order:hover { background: #aad5f2 !important; }
+.forme-shop .woocommerce-checkout-review-order-table .product-name { font-size: 17px; }

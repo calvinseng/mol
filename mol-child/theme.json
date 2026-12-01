@@ -1,0 +1,130 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "rich-black",
+					"name": "Charcoal",
+					"color": "#161415"
+				},
+				{
+					"slug": "off-white",
+					"name": "Ivory",
+					"color": "#F3EFE8"
+				},
+				{
+					"slug": "primary-accent",
+					"name": "Teal",
+					"color": "#00B1C5"
+				},
+				{
+					"slug": "gold-pale",
+					"name": "Sky",
+					"color": "#AAD5F2"
+				},
+				{
+					"slug": "surface",
+					"name": "Surface",
+					"color": "#1F1C1D"
+				},
+				{
+					"slug": "cream",
+					"name": "Raised",
+					"color": "#272324"
+				},
+				{
+					"slug": "muted",
+					"name": "Muted",
+					"color": "#A8A19A"
+				},
+				{
+					"slug": "border",
+					"name": "Line",
+					"color": "#34302F"
+				},
+				{
+					"slug": "bark-mid",
+					"name": "Logo Charcoal",
+					"color": "#231F20"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "1180px",
+			"wideSize": "1360px"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#161415",
+			"text": "#F3EFE8"
+		},
+		"typography": {
+			"fontFamily": "'EB Garamond', Georgia, serif",
+			"fontSize": "18px",
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "#F3EFE8"
+				},
+				":hover": {
+					"color": {
+						"text": "#AAD5F2"
+					}
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontFamily": "'Cinzel', 'Trajan Pro', Georgia, serif",
+					"fontWeight": "400"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontFamily": "'Cinzel', 'Trajan Pro', Georgia, serif",
+					"fontWeight": "400"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontFamily": "'Cinzel', 'Trajan Pro', Georgia, serif",
+					"fontWeight": "400"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "#F3EFE8",
+					"text": "#161415"
+				},
+				"border": {
+					"radius": "0"
+				}
+			}
+		}
+	},
+	"customTemplates": [
+		{
+			"name": "page-landing",
+			"title": "Landing (full width)",
+			"postTypes": [
+				"page"
+			]
+		}
+	],
+	"templateParts": [
+		{
+			"name": "header-mol",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer-mol",
+			"title": "Footer",
+			"area": "footer"
+		}
+	]
+}

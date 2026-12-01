@@ -1,0 +1,11 @@
+.DS_Store
+
+# Client source material and generated data stay out of git
+photos/
+*.pdf
+dev/data/brochure-*.jpg
+dev/data/img/
+
+# Generated / local
+dev/dist/
+dev/.staging.env

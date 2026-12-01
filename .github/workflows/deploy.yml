@@ -1,0 +1,55 @@
+# Deploys the child theme to the SpinupWP staging site on every push to main.
+# Needs these repository secrets (Settings → Secrets and variables → Actions):
+#   SSH_HOST         server hostname or IP
+#   SSH_USER         the SpinupWP site user
+#   SSH_KEY          private key whose public half is in the site user's authorized_keys
+#   SSH_KNOWN_HOSTS  output of: ssh-keyscan <SSH_HOST>
+#   SITE_PATH        WordPress root, e.g. /sites/memoriesoflife.dev6.calvinseng.com/files
+name: Deploy to staging
+
+on:
+  push:
+    branches: [main]
+    paths: ['mol-child/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+concurrency: deploy-staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_KEY: ${{ secrets.SSH_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      SITE_PATH: ${{ secrets.SITE_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$SSH_HOST" ] || [ -z "$SSH_KEY" ] || [ -z "$SITE_PATH" ]; then
+            echo "::notice::Staging secrets are not set yet, skipping deploy."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up SSH
+        if: steps.check.outputs.skip != '1'
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Sync theme
+        if: steps.check.outputs.skip != '1'
+        run: |
+          rsync -az --delete --exclude '.DS_Store' -e "ssh -i ~/.ssh/id_deploy" \
+            mol-child/ "$SSH_USER@$SSH_HOST:$SITE_PATH/wp-content/themes/mol-child/"
+
+      - name: Clear caches
+        if: steps.check.outputs.skip != '1'
+        run: |
+          ssh -i ~/.ssh/id_deploy "$SSH_USER@$SSH_HOST" \
+            "cd '$SITE_PATH' && wp cache flush && (wp spinupwp cache purge-site 2>/dev/null || true)"
