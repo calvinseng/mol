@@ -16,6 +16,8 @@ cd dev && docker compose up -d
 
 ```bash
 pdftoppm -r 300 -f 2 -l 5 -jpeg "photos/Keepsake jewellery & urn catalogue /Keepsake Jewellery Brochure (with pricing).pdf" dev/data/brochure
+B="photos/Plaque & urn brochure/MOL Brochure Plaque & Urn Engraving_2024SJ.pdf"
+pdftoppm -r 300 -jpeg -f 7 -l 7 "$B" dev/data/brochure-plaque; pdftoppm -r 300 -jpeg -f 29 -l 37 "$B" dev/data/brochure-plaque
 python3 dev/scripts/build_catalogue.py          # → dev/data/catalogue.json + dev/data/img/ + theme scene images
 cd dev
 docker compose exec -T cli wp eval-file /import/dev/scripts/setup.php
@@ -59,6 +61,9 @@ Already done locally:
    - hides the site from search engines;
    - prints a new random `admin` password.
 
+**Adding or changing products on staging** without touching anything else edited there: build locally, then copy `catalogue.json`, `import.php` and the needed images to `~/mol-catalogue/` on the server and run
+`MOL_IMPORT_DIR=$HOME/mol-catalogue MOL_ONLY=SKU1,SKU2 wp eval-file $HOME/mol-catalogue/import.php`. Only the listed SKUs are created or overwritten (category descriptions are also refreshed).
+
 **After that:** pushing changes in `mol-child/` to `main` deploys them. Don't re-run the data import once the client edits on staging, because it replaces the whole database. Re-run `push-forme.sh` whenever forme changes.
 
 ## Design
@@ -79,6 +84,9 @@ Already done locally:
 | Product page | Gallery with zoom/lightbox, ref no., price or enquiry block, an optional **“Notes for our team”** field (saved on the order line), reassurance list, accordions for details, personalisation or filling, and delivery |
 | Cart | Slide-out cart with quantity steppers; search covers names and refs (e.g. “PD1201” goes straight to the product) |
 | Checkout | Classic checkout restyled for the dark theme. PayNow / bank transfer and pay-at-showroom are on. Delivery is S$15, free over S$300, or self-collect. The paid rate is hidden once free delivery applies. |
+| Services | Menu and category in the client's order: Exhumation, Sea Burial, Inland Ash Scattering, Opening Ceremony Plaque, Commemorative Plaque, Monk Prayer Services, Removal of Niches. All enquiry-only except ash scattering. Service pages have their own enquiry text, reassurances and “Speak with us” section. |
+| Plaques | Menu: Columbarium Marble, Italian Porcelain (with Polistampa shapes, PURA and design templates), **PURA ultra-thin photoceramic**, and the two commission plaques |
+| Art glass jewellery | Browsed on **GoldenFlower** (goldenflower.com.sg): linked from the Keepsake Jewellery menu, the home jewellery section, and a band on every keepsake jewellery page |
 | Pages | Our Story, Contact |
 
 Checked in the browser on desktop (1440px) and mobile (375px), with no sideways scroll. Placed test order #762: the note (“Please fill with ashes…”) came through on the order, and free delivery applied.
@@ -92,4 +100,7 @@ Checked in the browser on desktop (1440px) and mobile (375px), with no sideways 
 5. **Payments.** Add a card / PayNow gateway (Stripe, HitPay, etc.), and add real PayNow/bank details to the bank-transfer instructions.
 6. **Photos.** Several onyx urns only exist as advert-style images with text and sky backgrounds. Clean studio shots would lift those pages most. There are no photos yet of columbarium marble plaques; that product uses a porcelain plaque image for now.
 7. **Not included yet:** the stainless steel Tear Drop (TDSS), whose price is blanked out in the brochure; the art-glass jewellery catalogue (no prices); and the Leaning Heart Rose Gold (PD1530) and Heartfelt Gold (PD1050) pendants, which have no grid tile to crop.
-8. Copy on the home and Our Story pages is written from the company blurb and brochures. The client should read it over.
+8. **Drive folders shared 7 Dec.** The *Urn Verse* (34 photos) and *Marble Material finishes* (~25) files are 10–30 MB each, too big for the Drive connector, so they are not in yet: download both folders into `photos/` to add them. Also not used yet: *Premium Urns 1–5*, *Material color*, *SUW-107 Urn* and the demo videos.
+9. **Images held back on purpose.** Plaque design samples and a niche photo that show what may be real people's names and dates (Wong Fot Keng / Kong Kin Wah, the Chinese couple design, Dr Gloria Loke / Dr Gordon Ku) — only use with the family's consent. The easel memorial-board pictures are third-party stock (one carries a Zazzle watermark).
+10. **Service photos** (exhumation, sea burial, monk prayer, niches, commission plaques) are cropped from the low-resolution brochure and look soft at full size. Original photos would help. Service descriptions are written from the brochure and need the client's check.
+11. Copy on the home and Our Story pages is written from the company blurb and brochures. The client should read it over.
