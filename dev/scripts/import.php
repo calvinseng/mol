@@ -2,12 +2,17 @@
 /**
  * Imports dev/data/catalogue.json into WooCommerce (idempotent by SKU).
  * Usage: docker compose exec -T cli wp eval-file /import/dev/scripts/import.php
+ *
+ * On staging, import only some SKUs (so edits made there to other products are kept):
+ *   MOL_IMPORT_DIR=~/mol-catalogue MOL_ONLY=EXH,SEA wp eval-file import.php
  */
 require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
 
-$data = json_decode( file_get_contents( '/import/dev/data/catalogue.json' ), true );
+$src  = rtrim( getenv( 'MOL_IMPORT_DIR' ) ?: '/import/dev/data', '/' );
+$only = array_filter( explode( ',', (string) getenv( 'MOL_ONLY' ) ) );
+$data = json_decode( file_get_contents( $src . '/catalogue.json' ), true );
 
 // Category tree: parent → children.
 $tree = [
@@ -28,8 +33,8 @@ $desc = [
 	'Bracelet Charms'       => 'Keepsake charms for our snake-chain bracelet. Wear one alone, or add one for each person you hold dear.',
 	'Stainless Steel'       => 'Durable stainless steel keepsake pendants with a screw-sealed chamber.',
 	'For Gentlemen'         => 'Braided leather keepsake bracelets with a brushed metal cylinder — understated and made for every day.',
-	'Memorial Plaques'      => 'Columbarium marble plaques made in our workshop, and Italian porcelain plaques designed from your photographs.',
-	'Memorial Services'     => 'Inland ash scattering at the Garden of Peace, arranged from start to finish by an authorised NEA contractor.',
+	'Memorial Plaques'      => 'Columbarium marble plaques made in our workshop, Italian porcelain plaques and PURA photoceramics designed from your photographs, and engraved opening ceremony and commemorative plaques.',
+	'Memorial Services'     => 'Exhumation, sea burial, inland ash scattering, monk prayer services, removal of niches, and opening ceremony and commemorative plaques — arranged with care by an authorised NEA contractor.',
 ];
 $cat_ids = [];
 foreach ( $tree as $parent => $kids ) {
@@ -63,7 +68,7 @@ function mol_attach( string $file, int $post_id, string $alt ): int {
 		return (int) $existing;
 	}
 	$tmp = wp_tempnam( $file );
-	copy( '/import/dev/data/img/' . $file, $tmp );
+	copy( rtrim( getenv( 'MOL_IMPORT_DIR' ) ?: '/import/dev/data', '/' ) . '/img/' . $file, $tmp );
 	$id = media_handle_sideload( [ 'name' => $file, 'tmp_name' => $tmp ], $post_id, $alt );
 	if ( is_wp_error( $id ) ) {
 		WP_CLI::warning( $file . ': ' . $id->get_error_message() );
@@ -76,6 +81,9 @@ function mol_attach( string $file, int $post_id, string $alt ): int {
 
 $n = 0;
 foreach ( $data as $i => $row ) {
+	if ( $only && ! in_array( $row['sku'], $only, true ) ) {
+		continue;
+	}
 	$id = wc_get_product_id_by_sku( $row['sku'] );
 	$p  = $id ? wc_get_product( $id ) : new WC_Product_Simple();
 	$p->set_name( $row['name'] );

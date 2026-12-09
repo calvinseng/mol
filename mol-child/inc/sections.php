@@ -35,9 +35,34 @@ function mol_nav_tree(): array {
 				[ 'Stainless Steel', mol_cat_link( 'stainless-steel' ) ],
 				[ 'For Gentlemen', mol_cat_link( 'for-gentlemen' ) ],
 			],
+			'Art glass' => [
+				[ 'Art Glass Jewellery', mol_artglass_url() ],
+			],
 		] ],
-		[ 'Memorial Plaques', mol_cat_link( 'memorial-plaques' ), [] ],
-		[ 'Ash Scattering', mol_cat_link( 'memorial-services' ), [] ],
+		[ 'Memorial Plaques', mol_cat_link( 'memorial-plaques' ), [
+			'Plaques' => [
+				[ 'Columbarium Marble Plaques', mol_sku_link( 'MP', 'memorial-plaques' ) ],
+				[ 'Italian Porcelain Plaques', mol_sku_link( 'IMP', 'memorial-plaques' ) ],
+				[ 'PURA Photoceramic', mol_sku_link( 'PURA', 'memorial-plaques' ) ],
+			],
+			'Commissions' => [
+				[ 'Opening Ceremony Plaques', mol_sku_link( 'OCP', 'memorial-plaques' ) ],
+				[ 'Commemorative Plaques', mol_sku_link( 'CMP', 'memorial-plaques' ) ],
+			],
+		] ],
+		[ 'Services', mol_cat_link( 'memorial-services' ), [
+			'Other services' => [
+				[ 'Exhumation', mol_sku_link( 'EXH', 'memorial-services' ) ],
+				[ 'Sea Burial', mol_sku_link( 'SEA', 'memorial-services' ) ],
+				[ 'Inland Ash Scattering', mol_sku_link( 'IAS', 'memorial-services' ) ],
+				[ 'Monk Prayer Services', mol_sku_link( 'MNK', 'memorial-services' ) ],
+				[ 'Removal of Niches', mol_sku_link( 'NIC', 'memorial-services' ) ],
+			],
+			'Plaques' => [
+				[ 'Opening Ceremony Plaque', mol_sku_link( 'OCP', 'memorial-services' ) ],
+				[ 'Commemorative Plaque', mol_sku_link( 'CMP', 'memorial-services' ) ],
+			],
+		] ],
 		[ 'Our Story', home_url( '/our-story/' ), [] ],
 	];
 }
@@ -50,7 +75,7 @@ function mol_nav( string $mode = 'bar' ): string {
 			foreach ( $groups as $g => $links ) {
 				$sub .= '<li class="mol-menu__group">' . esc_html( $g ) . '</li>';
 				foreach ( $links as [ $l, $u ] ) {
-					$sub .= '<li><a href="' . esc_url( $u ) . '">' . esc_html( $l ) . '</a></li>';
+					$sub .= '<li><a href="' . esc_url( $u ) . '"' . mol_ext( $u ) . '>' . esc_html( $l ) . ( mol_ext( $u ) ? ' <span class="mol-ext">' . mol_icon( 'arrow', 12 ) . '</span>' : '' ) . '</a></li>';
 				}
 			}
 			$html .= $groups
@@ -64,7 +89,7 @@ function mol_nav( string $mode = 'bar' ): string {
 			foreach ( $groups as $g => $links ) {
 				$cols .= '<div><p>' . esc_html( $g ) . '</p><ul>';
 				foreach ( $links as [ $l, $u ] ) {
-					$cols .= '<li><a href="' . esc_url( $u ) . '">' . esc_html( $l ) . '</a></li>';
+					$cols .= '<li><a href="' . esc_url( $u ) . '"' . mol_ext( $u ) . '>' . esc_html( $l ) . ( mol_ext( $u ) ? ' <span class="mol-ext">' . mol_icon( 'arrow', 12 ) . '</span>' : '' ) . '</a></li>';
 				}
 				$cols .= '</ul></div>';
 			}
@@ -277,6 +302,7 @@ add_shortcode( 'mol_jewellery', function () {
 				</ul>
 				<div class="mol-actions">
 					<a class="mol-btn" href="<?php echo esc_url( mol_cat_link( 'keepsake-jewellery' ) ); ?>">Shop keepsake jewellery</a>
+					<a class="mol-btn mol-btn--ghost" href="<?php echo esc_url( mol_artglass_url() ); ?>" target="_blank" rel="noopener">Art glass jewellery <span class="mol-ext"><?php echo mol_icon( 'arrow', 14 ); ?></span></a>
 				</div>
 			</div>
 		</div>
@@ -285,6 +311,21 @@ add_shortcode( 'mol_jewellery', function () {
 	<?php
 	return mol_min( ob_get_clean() );
 } );
+
+/** Art glass keepsake jewellery is browsed on GoldenFlower; this band points there. */
+function mol_artglass_band(): string {
+	$url = mol_artglass_url();
+	return mol_min( '<section class="mol-section mol-artglass"><div class="mol-wrap mol-story__grid">'
+		. '<figure class="mol-arch mol-story__img"><img src="' . mol_img( 'scene-artglass.jpg' ) . '" alt="Art glass colours, from translucent to matt, starry sky and lavender" loading="lazy" width="1000" height="1150"></figure>'
+		. '<div class="mol-story__copy">'
+		. mol_heading( 'Art glass keepsake jewellery', 'Their memory, <em>held in glass</em>', '', 'h2', 'left' )
+		. '<p>A small portion of ashes or hair is fused into art glass and set into necklaces, bracelets, rings, earrings and beads — in dozens of colours, from translucent and matt to starry sky and lavender.</p>'
+		. '<p>The full art glass collection is on our GoldenFlower website, where you can browse every design and chat with the same team.</p>'
+		. '<div class="mol-actions"><a class="mol-btn" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">Browse art glass jewellery <span class="mol-ext">' . mol_icon( 'arrow', 14 ) . '</span></a>'
+		. '<a class="mol-btn mol-btn--ghost" href="' . esc_url( mol_wa( 'Hello, I would like to ask about art glass keepsake jewellery.' ) ) . '" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>'
+		. '</div></div></section>' );
+}
+add_shortcode( 'mol_artglass', 'mol_artglass_band' );
 
 add_shortcode( 'mol_faith', function () {
 	$items = [
@@ -340,6 +381,17 @@ add_shortcode( 'mol_services', function () {
 						<a class="mol-link" href="<?php echo esc_url( $ias ? get_permalink( $ias->get_id() ) : mol_cat_link( 'memorial-services' ) ); ?>">What the package includes <?php echo mol_icon( 'arrow', 16 ); ?></a>
 					</div>
 				</article>
+			</div>
+			<?php
+			$more = [ 'EXH' => 'Exhumation', 'SEA' => 'Sea burial', 'MNK' => 'Monk prayer services', 'NIC' => 'Removal of niches', 'OCP' => 'Opening ceremony plaques', 'CMP' => 'Commemorative plaques' ];
+			$li   = '';
+			foreach ( $more as $sku => $label ) {
+				$li .= '<li><a href="' . esc_url( mol_sku_link( $sku, 'memorial-services' ) ) . '">' . esc_html( $label ) . ' ' . mol_icon( 'arrow', 14 ) . '</a></li>';
+			}
+			?>
+			<div class="mol-services__more">
+				<p class="mol-eyebrow">Other services</p>
+				<ul><?php echo $li; // phpcs:ignore ?></ul>
 			</div>
 		</div>
 	</section>

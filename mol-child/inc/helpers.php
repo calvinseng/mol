@@ -101,6 +101,18 @@ function mol_product_kind( WC_Product $product ): string {
 	return $terms[0]->name;
 }
 
+/**
+ * What sort of service a product is: 'service' (exhumation, sea burial, ash scattering…),
+ * 'commission' (opening ceremony / commemorative plaques), or '' for goods.
+ */
+function mol_service_kind( WC_Product $product ): string {
+	$id = $product->get_id();
+	if ( ! has_term( 'memorial-services', 'product_cat', $id ) ) {
+		return '';
+	}
+	return has_term( 'memorial-plaques', 'product_cat', $id ) ? 'commission' : 'service';
+}
+
 /** Whether a product is sold online (has a price) or by enquiry. */
 function mol_is_enquiry( WC_Product $product ): bool {
 	return '' === $product->get_price();
@@ -164,6 +176,23 @@ function mol_rail( array $products, string $label ): string {
 function mol_cat_link( string $slug ): string {
 	$t = get_term_by( 'slug', $slug, 'product_cat' );
 	return $t ? (string) get_term_link( $t ) : home_url( '/shop/' );
+}
+
+/** Product permalink by SKU, falling back to a category. */
+function mol_sku_link( string $sku, string $fallback_cat = '' ): string {
+	$id = function_exists( 'wc_get_product_id_by_sku' ) ? wc_get_product_id_by_sku( $sku ) : 0;
+	return $id ? (string) get_permalink( $id ) : mol_cat_link( $fallback_cat );
+}
+
+/** GoldenFlower, where the art-glass keepsake jewellery range is browsed. */
+function mol_artglass_url(): string {
+	return 'https://goldenflower.com.sg/en/';
+}
+
+/** target/rel attributes for links that leave the site. */
+function mol_ext( string $url ): string {
+	$host = wp_parse_url( $url, PHP_URL_HOST );
+	return $host && wp_parse_url( home_url(), PHP_URL_HOST ) !== $host ? ' target="_blank" rel="noopener"' : '';
 }
 
 function mol_tag_link( string $slug ): string {

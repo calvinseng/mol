@@ -651,3 +651,13 @@ body.mol-locked { overflow: hidden; }
 	*, *::before, *::after { animation: none !important; transition: none !important; }
 	.mol-reveal { opacity: 1; transform: none; }
 }
+
+/* ── Other services list, art glass band ───────────────────────────────── */
+.mol-services__more { margin-top: clamp(40px, 5vw, 64px); padding-top: 32px; border-top: 1px solid var(--mol-line); text-align: center; }
+.mol-services__more ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.mol-services__more a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--mol-line-2); border-radius: 999px; font-family: var(--mol-sans); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mol-ink) !important; text-decoration: none; transition: color .2s, border-color .2s; }
+.mol-services__more a:hover { color: var(--mol-sky) !important; border-color: var(--mol-sky); }
+.mol-ext { display: inline-flex; vertical-align: middle; transform: rotate(-45deg); }
+.mol-nav__drop .mol-ext { color: var(--mol-sky); margin-left: 4px; }
+.mol-artglass { border-top: 1px solid var(--mol-line); }
+.mol-artglass .mol-story__img img { background: var(--mol-panel); }

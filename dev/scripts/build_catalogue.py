@@ -383,6 +383,86 @@ add('IAS', 'Inland Ash Scattering at Garden of Peace', [SV],
     '<p>Memories Of Life is an authorised NEA contractor for columbarium and burial services.</p>',
     ias, 680, [], True, short='Full-service package incl. NEA scattering fee, ash collection, storage and on-site guidance.')
 
+# ── Plaque & urn brochure crops (dev/data/brochure-plaque-NN.jpg: pdftoppm -r 300, pages 7 and 29–37) ──
+def bcrop(page, box, pad=None):
+    """Crop a brochure page by fractional box; pad=None centre-crops to square, else pads with that colour."""
+    im = Image.open(os.path.join(OUT, f'brochure-plaque-{page:02d}.jpg')).convert('RGB')
+    w, h = im.size
+    c = im.crop((int(w * box[0]), int(h * box[1]), int(w * box[2]), int(h * box[3])))
+    return padded(c, pad) if pad else c
+
+
+def padded(im, colour):
+    w, h = im.size
+    side = max(w, h)
+    sq = Image.new('RGB', (side, side), colour)
+    sq.paste(im, ((side - w) // 2, (side - h) // 2))
+    return sq
+
+
+PANEL = (238, 234, 228)
+POL = 'Polistampa Italy'
+italy = [save(bcrop(31, (0, 0, 1, 1), PANEL), 'italy-pura'),
+         save(bcrop(30, (0, 0, 1, 1), PANEL), 'italy-shapes'),
+         save(bcrop(32, (0, 0, 1, 1), PANEL), 'italy-templates')] + [
+    save(padded(Image.open(find(POL, f)).convert('RGB'), PANEL), k) for f, k in [
+        ('design-lopez.jpg', 'italy-design-1'), ('design-susie.jpg', 'italy-design-2'), ('design-toh.jpg', 'italy-design-3')]]
+products[[p['sku'] for p in products].index('IMP')]['images'] += italy
+
+add('PURA', 'PURA Ultra-Thin Photoceramic', [PL],
+    '<p>PURA is a photoceramic made of pure porcelain only 1&nbsp;mm thick, with high-quality photo rendering.</p>'
+    '<p>It is applied directly to marble or granite, with no recess cut into the stone and no frame needed, and becomes '
+    'a single body with the stone. It is suitable for ground application and does not fear trampling or the passage '
+    'of machinery.</p>'
+    '<p>Available in oval, rectangular, heart and other shapes. Send us your photograph and we will prepare a proof '
+    'for your approval.</p>',
+    [save(padded(Image.open(find(POL, 'Pura Photo Ceramic.jpg')).convert('RGB'), PANEL), 'pura-1'),
+     save(padded(Image.open(find(POL, 'Pura.jpg')).convert('RGB'), PANEL), 'pura-2'), italy[1]],
+    '', [], False, short='Pure porcelain photo, 1 mm thin — applied straight onto marble or granite.')
+
+# Commission plaques sit under both Memorial Plaques and Memorial Services.
+add('OCP', 'Opening Ceremony Plaque', [SV, PL],
+    '<p>We take on commission projects such as engraved opening ceremony plaques, in English and Chinese, with symbols '
+    'and logos.</p><p>Tell us the wording, the size you have in mind and where the plaque will be mounted, and we will '
+    'propose a stone, a layout and a timeline, with a proof for approval before engraving.</p>',
+    [save(bcrop(35, (.337, .653, .663, 1.0), PANEL), 'ocp-1'), save(bcrop(35, (0, .123, .663, .647)), 'ocp-2')],
+    '', [], False, short='Engraved plaques for openings and unveilings, in English and Chinese, with logos.')
+add('CMP', 'Commemorative Plaque', [SV, PL],
+    '<p>Engraved stone plaques to mark an anniversary, a dedication, a donation or a milestone — for temples, churches, '
+    'associations, schools and companies. English and Chinese text, symbols and logos can all be engraved.</p>'
+    '<p>Share your wording and where the plaque will be mounted, and we will propose a stone and layout.</p>',
+    [save(bcrop(35, (0, .653, .336, 1.0), PANEL), 'cmp-1'), save(bcrop(35, (.665, .653, 1, 1.0), PANEL), 'cmp-2')],
+    '', [], False, short='Engraved stone plaques for anniversaries, dedications and milestones.')
+
+SERVICE_NOTE = '<p>Every family’s situation is different, so we quote after a short conversation. Call or WhatsApp us and we will explain the steps and costs.</p>'
+add('EXH', 'Exhumation', [SV],
+    '<p>Our team arranges the exhumation of a grave and guides your family through each step — from the first site '
+    'visit to the final resting place of the remains, whether that is a columbarium niche, a scattering at sea or '
+    'inland, or an urn kept at home.</p>' + SERVICE_NOTE,
+    [save(bcrop(37, (.087, .145, .476, .468)), 'exh-1')], '', [], False,
+    short='Grave exhumation, with guidance on every step afterwards.')
+add('SEA', 'Sea Burial', [SV],
+    '<p>Scattering of ashes at sea, at Singapore’s designated sea burial site. We help with the arrangements and '
+    'transport, and guide your family through a simple, dignified farewell.</p>'
+    '<p>A biodegradable urn can be used to return the ashes to the sea.</p>' + SERVICE_NOTE,
+    [save(bcrop(37, (.087, .733, .476, .973)), 'sea-1')], '', [], False,
+    short='Ashes returned to the sea at the designated site, with our team beside you.')
+add('MNK', 'Monk Prayer Services', [SV],
+    '<p>Prayer services led by monks for funerals, exhumations, niche placements, ash scatterings and days of '
+    'remembrance. We arrange the prayers to suit your family’s traditions.</p>' + SERVICE_NOTE,
+    [save(bcrop(37, (.5, .145, .915, .468)), 'mnk-1')], '', [], False,
+    short='Monk-led prayers for funerals, placements and remembrance days.')
+add('NIC', 'Removal of Niches', [SV],
+    '<p>Removal of urns from columbarium niches, for example when moving to another columbarium, for a scattering '
+    'at sea or inland, or to bring a loved one home. We handle the removal with care and can arrange the next '
+    'resting place, a new plaque or a new urn.</p>' + SERVICE_NOTE,
+    [save(bcrop(7, (.018, .504, .212, .803)), 'nic-1')], '', [], False, short='Careful removal of urns from columbarium niches, and what comes next.')
+
+# Services in the client's order (menu_order follows list position).
+SV_ORDER = ['EXH', 'SEA', 'IAS', 'OCP', 'CMP', 'MNK', 'NIC']
+products = [p for p in products if p['sku'] not in SV_ORDER] + sorted(
+    (p for p in products if p['sku'] in SV_ORDER), key=lambda p: SV_ORDER.index(p['sku']))
+
 with open(os.path.join(OUT, 'catalogue.json'), 'w') as fh:
     json.dump(products, fh, indent=1, ensure_ascii=False)
 
@@ -399,9 +479,11 @@ site = [
     ('GOS @ Mandai', '7.jpg', 'scene-garden'),
     ('Italian memorial plaques', 'PHOTO-2024-09-28-11-06-21(3).jpg', 'scene-plaque'),
     (BTS, 'Lotus urn engraving sample.JPG', 'scene-engraving'),
+    ('Art Glass Jewellery Catalogue', 'Art Glass Colours.JPG', 'scene-artglass'),
 ]
 # Trim the spec captions printed on the supplier photos.
-CROP = {'hero-orchid': (0, 0, .8, .8), 'scene-calla': (.12, 0, .92, .8), 'scene-lavender': (.12, 0, .92, .8)}
+CROP = {'hero-orchid': (0, 0, .8, .8), 'scene-calla': (.12, 0, .92, .8), 'scene-lavender': (.12, 0, .92, .8),
+        'scene-artglass': (.08, .155, .92, .93)}
 for fo, fi, key in site:
     im = ImageOps.exif_transpose(Image.open(find(fo, fi))).convert('RGB')
     if key in CROP:

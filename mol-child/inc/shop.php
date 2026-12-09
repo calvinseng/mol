@@ -104,6 +104,18 @@ add_action( 'woocommerce_archive_description', function () {
 	}
 }, 5 );
 
+// Keepsake jewellery archives point to the art glass range on GoldenFlower.
+add_action( 'woocommerce_after_main_content', function () {
+	if ( ! is_product_category() ) {
+		return;
+	}
+	$t = get_queried_object();
+	$j = get_term_by( 'slug', 'keepsake-jewellery', 'product_cat' );
+	if ( $j && ( $t->term_id === $j->term_id || term_is_ancestor_of( $j, $t, 'product_cat' ) ) ) {
+		echo mol_artglass_band(); // phpcs:ignore
+	}
+}, 5 );
+
 // ── Single product ──────────────────────────────────────────────────────────
 remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40 );
 remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10 );
@@ -134,7 +146,11 @@ add_action( 'woocommerce_single_product_summary', function () {
 	}
 	$phone = mol_opt( 'phone' );
 	echo '<div class="mol-enquire">'
-		. '<p>This piece is personalised or made to order. Message us for the price, sizes and lead time — we usually reply within the day.</p>'
+		. '<p>' . esc_html( 'service' === mol_service_kind( $product )
+			? 'Every family’s situation is different. Message us and we will explain the steps, costs and timing — we usually reply within the day.'
+			: ( 'commission' === mol_service_kind( $product )
+				? 'Each plaque is made to your wording and site. Message us for a proposal, price and lead time — we usually reply within the day.'
+				: 'This piece is personalised or made to order. Message us for the price, sizes and lead time — we usually reply within the day.' ) ) . '</p>'
 		. '<div class="mol-actions">'
 		. '<a class="mol-btn" href="' . esc_url( mol_wa( mol_enquiry_text( $product ) ) ) . '" target="_blank" rel="noopener">' . mol_icon( 'whatsapp', 18 ) . ' Enquire on WhatsApp</a>'
 		. ( $phone ? '<a class="mol-btn mol-btn--ghost" href="' . esc_attr( mol_tel( $phone ) ) . '">' . mol_icon( 'phone', 18 ) . ' Call ' . esc_html( $phone ) . '</a>' : '' )
@@ -180,12 +196,16 @@ add_filter( 'woocommerce_product_single_add_to_cart_text', fn() => 'Add to cart'
 add_action( 'woocommerce_single_product_summary', function () {
 	global $product;
 	$jewel = has_term( 'keepsake-jewellery', 'product_cat', $product->get_id() );
-	$svc   = has_term( 'memorial-services', 'product_cat', $product->get_id() );
-	$items = $svc
+	$kind  = mol_service_kind( $product );
+	$items = 'IAS' === $product->get_sku()
 		? [ [ 'shield', 'Authorised NEA contractor' ], [ 'clock', 'Complimentary canister storage' ], [ 'heart', 'Our staff guide your family on the day' ] ]
+		: ( 'service' === $kind
+			? [ [ 'shield', 'Authorised NEA contractor' ], [ 'heart', 'Our team beside your family at every step' ], [ 'phone', 'Call or WhatsApp — we explain the steps and costs' ] ]
+		: ( 'commission' === $kind
+			? [ [ 'chisel', 'English and Chinese text, symbols and logos' ], [ 'feather', 'Proof sent for approval before engraving' ], [ 'truck', 'Delivered, or installed on site' ] ]
 		: ( $jewel
 			? [ [ 'heart', 'Filled and sealed for you, free of charge' ], [ 'truck', 'Delivery across Singapore, or collect from us' ], [ 'shield', 'Secure checkout' ] ]
-			: [ [ 'chisel', 'Engraving and personalisation available' ], [ 'feather', 'Proof sent for approval before production' ], [ 'truck', 'Delivered with care, or installed at the columbarium' ] ] );
+			: [ [ 'chisel', 'Engraving and personalisation available' ], [ 'feather', 'Proof sent for approval before production' ], [ 'truck', 'Delivered with care, or installed at the columbarium' ] ] ) ) );
 	echo '<ul class="mol-assure">';
 	foreach ( $items as [ $i, $t ] ) {
 		echo '<li>' . mol_icon( $i, 20 ) . '<span>' . esc_html( $t ) . '</span></li>'; // phpcs:ignore
@@ -198,6 +218,13 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	global $product;
 	$desc = apply_filters( 'the_content', $product->get_description() );
 	$jewel = has_term( 'keepsake-jewellery', 'product_cat', $product->get_id() );
+	if ( mol_service_kind( $product ) ) {
+		$phone    = mol_opt( 'phone' );
+		$sections = [
+			[ 'About this service', $desc, true ],
+			[ 'Speak with us', '<p>Call us' . ( $phone ? ' on ' . esc_html( $phone ) : '' ) . ' or send a WhatsApp message. We will listen, explain what is involved and give you a clear quote — there is no obligation.</p>', false ],
+		];
+	} else {
 	$sections = [
 		[ 'About this piece', $desc, true ],
 		[ $jewel ? 'Filling & care' : 'Personalisation', $jewel
@@ -205,6 +232,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 			: '<p>Most urns and plaques can be engraved with names in English and Chinese, dates, a short verse or a religious motif, and many can carry a porcelain photo. We send the artwork for your approval before production.</p>', false ],
 		[ 'Delivery & collection', '<p>We deliver across Singapore, or you can collect from us by appointment. For columbarium plaques and urn placement, our team can coordinate with the columbarium on your behalf. Lead times for personalised pieces vary — we will confirm when you order.</p>', false ],
 	];
+	}
 	echo '<div class="mol-accordions">';
 	foreach ( $sections as [ $t, $body, $open ] ) {
 		if ( ! trim( wp_strip_all_tags( $body ) ) ) {
