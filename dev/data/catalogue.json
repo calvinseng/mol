@@ -2733,7 +2733,13 @@
    "plaque-3.jpg",
    "plaque-4.jpg",
    "plaque-5.jpg",
-   "plaque-6.jpg"
+   "plaque-6.jpg",
+   "italy-pura.jpg",
+   "italy-shapes.jpg",
+   "italy-templates.jpg",
+   "italy-design-1.jpg",
+   "italy-design-2.jpg",
+   "italy-design-3.jpg"
   ],
   "featured": true
  },
@@ -2749,6 +2755,53 @@
   "short": "Engraved marble niche plaque with porcelain photo.",
   "images": [
    "plaque-marble.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "PURA",
+  "name": "PURA Ultra-Thin Photoceramic",
+  "cats": [
+   "Memorial Plaques"
+  ],
+  "tags": [],
+  "price": "",
+  "desc": "<p>PURA is a photoceramic made of pure porcelain only 1&nbsp;mm thick, with high-quality photo rendering.</p><p>It is applied directly to marble or granite, with no recess cut into the stone and no frame needed, and becomes a single body with the stone. It is suitable for ground application and does not fear trampling or the passage of machinery.</p><p>Available in oval, rectangular, heart and other shapes. Send us your photograph and we will prepare a proof for your approval.</p>",
+  "short": "Pure porcelain photo, 1 mm thin — applied straight onto marble or granite.",
+  "images": [
+   "pura-1.jpg",
+   "pura-2.jpg",
+   "italy-shapes.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "EXH",
+  "name": "Exhumation",
+  "cats": [
+   "Memorial Services"
+  ],
+  "tags": [],
+  "price": "",
+  "desc": "<p>Our team arranges the exhumation of a grave and guides your family through each step — from the first site visit to the final resting place of the remains, whether that is a columbarium niche, a scattering at sea or inland, or an urn kept at home.</p><p>Every family’s situation is different, so we quote after a short conversation. Call or WhatsApp us and we will explain the steps and costs.</p>",
+  "short": "Grave exhumation, with guidance on every step afterwards.",
+  "images": [
+   "exh-1.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "SEA",
+  "name": "Sea Burial",
+  "cats": [
+   "Memorial Services"
+  ],
+  "tags": [],
+  "price": "",
+  "desc": "<p>Scattering of ashes at sea, at Singapore’s designated sea burial site. We help with the arrangements and transport, and guide your family through a simple, dignified farewell.</p><p>A biodegradable urn can be used to return the ashes to the sea.</p><p>Every family’s situation is different, so we quote after a short conversation. Call or WhatsApp us and we will explain the steps and costs.</p>",
+  "short": "Ashes returned to the sea at the designated site, with our team beside you.",
+  "images": [
+   "sea-1.jpg"
   ],
   "featured": false
  },
@@ -2770,5 +2823,69 @@
    "ias-5.jpg"
   ],
   "featured": true
+ },
+ {
+  "sku": "OCP",
+  "name": "Opening Ceremony Plaque",
+  "cats": [
+   "Memorial Services",
+   "Memorial Plaques"
+  ],
+  "tags": [],
+  "price": "",
+  "desc": "<p>We take on commission projects such as engraved opening ceremony plaques, in English and Chinese, with symbols and logos.</p><p>Tell us the wording, the size you have in mind and where the plaque will be mounted, and we will propose a stone, a layout and a timeline, with a proof for approval before engraving.</p>",
+  "short": "Engraved plaques for openings and unveilings, in English and Chinese, with logos.",
+  "images": [
+   "ocp-1.jpg",
+   "ocp-2.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "CMP",
+  "name": "Commemorative Plaque",
+  "cats": [
+   "Memorial Services",
+   "Memorial Plaques"
+  ],
+  "tags": [],
+  "price": "",
+  "desc": "<p>Engraved stone plaques to mark an anniversary, a dedication, a donation or a milestone — for temples, churches, associations, schools and companies. English and Chinese text, symbols and logos can all be engraved.</p><p>Share your wording and where the plaque will be mounted, and we will propose a stone and layout.</p>",
+  "short": "Engraved stone plaques for anniversaries, dedications and milestones.",
+  "images": [
+   "cmp-1.jpg",
+   "cmp-2.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "MNK",
+  "name": "Monk Prayer Services",
+  "cats": [
+   "Memorial Services"
+  ],
+  "tags": [],
+  "price": "",
+  "desc": "<p>Prayer services led by monks for funerals, exhumations, niche placements, ash scatterings and days of remembrance. We arrange the prayers to suit your family’s traditions.</p><p>Every family’s situation is different, so we quote after a short conversation. Call or WhatsApp us and we will explain the steps and costs.</p>",
+  "short": "Monk-led prayers for funerals, placements and remembrance days.",
+  "images": [
+   "mnk-1.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "NIC",
+  "name": "Removal of Niches",
+  "cats": [
+   "Memorial Services"
+  ],
+  "tags": [],
+  "price": "",
+  "desc": "<p>Removal of urns from columbarium niches, for example when moving to another columbarium, for a scattering at sea or inland, or to bring a loved one home. We handle the removal with care and can arrange the next resting place, a new plaque or a new urn.</p><p>Every family’s situation is different, so we quote after a short conversation. Call or WhatsApp us and we will explain the steps and costs.</p>",
+  "short": "Careful removal of urns from columbarium niches, and what comes next.",
+  "images": [
+   "nic-1.jpg"
+  ],
+  "featured": false
  }
 ]
