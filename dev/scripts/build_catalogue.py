@@ -10,7 +10,7 @@ import os
 import re
 import sys
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PHOTOS = os.path.join(ROOT, 'photos')
@@ -59,6 +59,28 @@ def save(im, name, max_side=1400):
     path = os.path.join(IMG, name + '.jpg')
     im.save(path, 'JPEG', quality=84, optimize=True, progressive=True)
     return name + '.jpg'
+
+
+def padded(im, colour):
+    w, h = im.size
+    side = max(w, h)
+    sq = Image.new('RGB', (side, side), colour)
+    sq.paste(im, ((side - w) // 2, (side - h) // 2))
+    return sq
+
+
+PANEL = (238, 234, 228)
+
+
+def soft_square(folder, name, key):
+    """Fit a landscape shot whole into a square, filling the rest with a blurred copy (for bokeh studio shots)."""
+    im = ImageOps.exif_transpose(Image.open(find(folder, name))).convert('RGB')
+    im.thumbnail((1400, 1400), Image.LANCZOS)
+    w, h = im.size
+    side = max(w, h)
+    bg = im.resize((side, side), Image.LANCZOS).filter(ImageFilter.GaussianBlur(side // 25))
+    bg.paste(im, ((side - w) // 2, (side - h) // 2))
+    return save(bg, key)
 
 
 def photo(folder, name, key):
@@ -262,6 +284,48 @@ for sku, name, price, stone, files, tags, feat in onyx:
     add(sku, name, [URNS, MO], D_ONYX.format(stone=stone), imgs, price, tags, feat,
         short=f'Hand-carved natural {stone}. Engraving available.')
 
+# ── Urn Verse collection (studio shots, Dec 2026) ──────────────────────────
+UV = 'URN VERSE'
+V_PS = ('Psalm 23 in English — “The Lord is my shepherd” — engraved in gold around the urn, with a cross set in '
+        'sparkling crystals on the lid.')
+V_PSC = ('Psalm 23 in Chinese engraved in gold around the urn, with a gold cross and lilies on the lid and a '
+         'praying-child motif on the side.')
+V_HS = ('The Heart Sutra engraved in gold around the urn, with a lotus panel on the side and the 卍 symbol set in '
+        'sparkling crystals on the lid.')
+D_VERSE = ('<p>From our <strong>Urn Verse</strong> collection. {verse}</p>'
+           '<p>{stone_line} Names, dates and a portrait can be added; we send the artwork for your approval before '
+           'engraving.</p>')
+verse = [
+    # sku, name, stone line, verse, tags, photos (first = hero), featured
+    ('UV-WPS', 'Psalm 23 Urn — White Marble', 'Natural white marble, so no two urns are alike.', V_PS, [CC],
+     ['DSC04485.JPG', 'DSC04486.JPG', 'DSC04487.JPG'], True),
+    ('UV-WPC', 'Psalm 23 Chinese Urn — White Marble', 'Natural white marble, so no two urns are alike.', V_PSC, [CC],
+     ['DSC04500.JPG', 'DSC04503.JPG', 'DSC04504.JPG'], False),
+    ('UV-PPS', 'Psalm 23 Urn — Pink Onyx', 'Natural pink onyx, so no two urns are alike.', V_PS, [CC],
+     ['DSC04529.JPG', 'DSC04530.JPG', 'DSC04532.JPG'], False),
+    ('UV-PPC', 'Psalm 23 Chinese Urn — Pink Onyx', 'Natural pink onyx, so no two urns are alike.', V_PSC, [CC],
+     ['DSC04508.JPG', 'DSC04510.JPG', 'DSC04511.JPG', 'DSC04514.JPG'], True),
+    ('UV-PHS', 'Heart Sutra Urn — Pink Onyx', 'Natural pink onyx, so no two urns are alike.', V_HS, [BT],
+     ['DSC04516.JPG', 'DSC04518.JPG', 'DSC04519.JPG', 'DSC04520.JPG'], False),
+    ('UV-GPS', 'Psalm 23 Urn — Jade Green Onyx', 'Natural jade green onyx, so no two urns are alike.', V_PS, [CC],
+     ['DSC04547.JPG', 'DSC04548.JPG', 'DSC04550.JPG'], False),
+    ('UV-GPC', 'Psalm 23 Chinese Urn — Jade Green Onyx', 'Natural jade green onyx, so no two urns are alike.', V_PSC, [CC],
+     ['DSC04534.JPG', 'DSC04542.JPG', 'DSC04545.JPG'], False),
+    ('UV-GHS', 'Heart Sutra Urn — Jade Green Onyx', 'Natural jade green onyx, so no two urns are alike.', V_HS, [BT],
+     ['DSC04552.JPG', 'DSC04555.JPG', 'DSC04556.JPG'], True),
+    ('UV-BHS', 'Heart Sutra Urn — Black', 'Polished black stone with gold engraving.', V_HS, [BT],
+     ['DSC04559.JPG', 'DSC04566.JPG', 'DSC04562.JPG', 'DSC04563.JPG'], True),
+]
+for sku, name, stone_line, v, tags, files, feat in verse:
+    imgs = [soft_square(UV, f, 'uv-' + slug(sku) + ('' if i == 0 else f'-{i + 1}')) for i, f in enumerate(files)]
+    add(sku, name, [URNS, MO], D_VERSE.format(verse=v, stone_line=stone_line), imgs, '', tags, feat,
+        short='From the Urn Verse collection — engraved in gold. Engraving of names available.')
+# The white Heart Sutra urn in the shoot is SUW-107: lead with the new studio shots.
+suw = products[[p['sku'] for p in products].index('SUW-107')]
+suw['images'] = [soft_square(UV, f, 'uv-suw-107' + ('' if i == 0 else f'-{i + 1}'))
+                 for i, f in enumerate(['DSC04492.JPG', 'DSC04494.JPG', 'DSC04495.JPG', 'DSC04496.JPG'])] + suw['images']
+suw['desc'] = D_VERSE.format(verse=V_HS, stone_line='Natural white marble, so no two urns are alike.')
+
 # ── Italian designer urns ───────────────────────────────────────────────────
 IT = 'Italian Designer Urns'
 ITF = 'Italy Modern Urn Designs'
@@ -360,12 +424,21 @@ add('IMP', 'Italian Porcelain Memorial Plaque', [PL],
     '<p><em>High-temperature firing means colours in the finished plaque can differ slightly from the on-screen artwork.</em></p>',
     plq, '', [], True, short='Custom porcelain photo plaque made in Italy, designed from your photographs.')
 
+MF = 'Marble Material finishes'
+STONES = ('Carrara, Bianco P, Pink Rosa, Thasso White, Royal Rosa Tea, Zhang Pu Green, Solid Black Granite, '
+          'Red Granite, Blue Pearl Granite and Gold Star Granite')
 add('MP', 'Columbarium Marble Plaque', [PL],
     '<p>Marble plaques for columbarium niches, made to the specifications of each columbarium in Singapore. '
     'Includes engraved names in English and Chinese, dates, religious symbols and a porcelain photo.</p>'
-    '<p>Tell us the columbarium and niche, and we will advise on size, layout and installation.</p>',
-    [photo('Italian memorial plaques', 'PHOTO-2024-09-28-11-06-21(2).jpg', 'plaque-marble')], '', [], False,
-    short='Engraved marble niche plaque with porcelain photo.')
+    f'<p><strong>Choose your stone:</strong> {STONES}. Lettering can be engraved in black, silver, gold or colour.</p>'
+    '<p>Tell us the columbarium and niche, and we will advise on size, layout and installation. Stone samples can be '
+    'seen at our showroom.</p>',
+    [photo(MF, 'DSC04351.JPG', 'plaque-stones-1'),
+     save(padded(Image.open(find('Plaque & urn brochure', 'page2-materials.jpg')).convert('RGB'), (22, 20, 21)), 'plaque-stones-chart', 1600),
+     photo(MF, 'DSC04348.JPG', 'plaque-stones-2'), photo(MF, 'DSC04369.JPG', 'plaque-stones-3'),
+     photo(MF, 'DSC04346.JPG', 'plaque-stones-4'),
+     photo('Italian memorial plaques', 'PHOTO-2024-09-28-11-06-21(2).jpg', 'plaque-marble')], '', [], False,
+    short='Engraved marble or granite niche plaque with porcelain photo — ten stones to choose from.')
 
 SV = 'Memorial Services'
 ias = [photo('Inland Ash Scattering', f, k) for f, k in [
@@ -392,15 +465,6 @@ def bcrop(page, box, pad=None):
     return padded(c, pad) if pad else c
 
 
-def padded(im, colour):
-    w, h = im.size
-    side = max(w, h)
-    sq = Image.new('RGB', (side, side), colour)
-    sq.paste(im, ((side - w) // 2, (side - h) // 2))
-    return sq
-
-
-PANEL = (238, 234, 228)
 POL = 'Polistampa Italy'
 italy = [save(bcrop(31, (0, 0, 1, 1), PANEL), 'italy-pura'),
          save(bcrop(30, (0, 0, 1, 1), PANEL), 'italy-shapes'),

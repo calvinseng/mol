@@ -936,9 +936,13 @@
    "Buddhist & Taoist"
   ],
   "price": "",
-  "desc": "<p>Carved from a single block of natural white marble. No two stones are alike, so the veining and shade of your urn will be its own.</p><p>Names, dates, photos and religious motifs can be engraved or added — speak to our team about personalisation and lead times.</p>",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. The Heart Sutra engraved in gold around the urn, with a lotus panel on the side and the 卍 symbol set in sparkling crystals on the lid.</p><p>Natural white marble, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
   "short": "Hand-carved natural white marble. Engraving available.",
   "images": [
+   "uv-suw-107.jpg",
+   "uv-suw-107-2.jpg",
+   "uv-suw-107-3.jpg",
+   "uv-suw-107-4.jpg",
    "urn-suw-107.jpg",
    "urn-suw-107-2.jpg",
    "urn-suw-107-3.jpg"
@@ -1364,6 +1368,189 @@
    "urn-rose-2.jpg"
   ],
   "featured": false
+ },
+ {
+  "sku": "UV-WPS",
+  "name": "Psalm 23 Urn — White Marble",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Christian & Catholic"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. Psalm 23 in English — “The Lord is my shepherd” — engraved in gold around the urn, with a cross set in sparkling crystals on the lid.</p><p>Natural white marble, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-wps.jpg",
+   "uv-uv-wps-2.jpg",
+   "uv-uv-wps-3.jpg"
+  ],
+  "featured": true
+ },
+ {
+  "sku": "UV-WPC",
+  "name": "Psalm 23 Chinese Urn — White Marble",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Christian & Catholic"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. Psalm 23 in Chinese engraved in gold around the urn, with a gold cross and lilies on the lid and a praying-child motif on the side.</p><p>Natural white marble, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-wpc.jpg",
+   "uv-uv-wpc-2.jpg",
+   "uv-uv-wpc-3.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "UV-PPS",
+  "name": "Psalm 23 Urn — Pink Onyx",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Christian & Catholic"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. Psalm 23 in English — “The Lord is my shepherd” — engraved in gold around the urn, with a cross set in sparkling crystals on the lid.</p><p>Natural pink onyx, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-pps.jpg",
+   "uv-uv-pps-2.jpg",
+   "uv-uv-pps-3.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "UV-PPC",
+  "name": "Psalm 23 Chinese Urn — Pink Onyx",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Christian & Catholic"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. Psalm 23 in Chinese engraved in gold around the urn, with a gold cross and lilies on the lid and a praying-child motif on the side.</p><p>Natural pink onyx, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-ppc.jpg",
+   "uv-uv-ppc-2.jpg",
+   "uv-uv-ppc-3.jpg",
+   "uv-uv-ppc-4.jpg"
+  ],
+  "featured": true
+ },
+ {
+  "sku": "UV-PHS",
+  "name": "Heart Sutra Urn — Pink Onyx",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Buddhist & Taoist"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. The Heart Sutra engraved in gold around the urn, with a lotus panel on the side and the 卍 symbol set in sparkling crystals on the lid.</p><p>Natural pink onyx, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-phs.jpg",
+   "uv-uv-phs-2.jpg",
+   "uv-uv-phs-3.jpg",
+   "uv-uv-phs-4.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "UV-GPS",
+  "name": "Psalm 23 Urn — Jade Green Onyx",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Christian & Catholic"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. Psalm 23 in English — “The Lord is my shepherd” — engraved in gold around the urn, with a cross set in sparkling crystals on the lid.</p><p>Natural jade green onyx, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-gps.jpg",
+   "uv-uv-gps-2.jpg",
+   "uv-uv-gps-3.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "UV-GPC",
+  "name": "Psalm 23 Chinese Urn — Jade Green Onyx",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Christian & Catholic"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. Psalm 23 in Chinese engraved in gold around the urn, with a gold cross and lilies on the lid and a praying-child motif on the side.</p><p>Natural jade green onyx, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-gpc.jpg",
+   "uv-uv-gpc-2.jpg",
+   "uv-uv-gpc-3.jpg"
+  ],
+  "featured": false
+ },
+ {
+  "sku": "UV-GHS",
+  "name": "Heart Sutra Urn — Jade Green Onyx",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Buddhist & Taoist"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. The Heart Sutra engraved in gold around the urn, with a lotus panel on the side and the 卍 symbol set in sparkling crystals on the lid.</p><p>Natural jade green onyx, so no two urns are alike. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-ghs.jpg",
+   "uv-uv-ghs-2.jpg",
+   "uv-uv-ghs-3.jpg"
+  ],
+  "featured": true
+ },
+ {
+  "sku": "UV-BHS",
+  "name": "Heart Sutra Urn — Black",
+  "cats": [
+   "Cremation Urns",
+   "Marble & Onyx Urns"
+  ],
+  "tags": [
+   "Buddhist & Taoist"
+  ],
+  "price": "",
+  "desc": "<p>From our <strong>Urn Verse</strong> collection. The Heart Sutra engraved in gold around the urn, with a lotus panel on the side and the 卍 symbol set in sparkling crystals on the lid.</p><p>Polished black stone with gold engraving. Names, dates and a portrait can be added; we send the artwork for your approval before engraving.</p>",
+  "short": "From the Urn Verse collection — engraved in gold. Engraving of names available.",
+  "images": [
+   "uv-uv-bhs.jpg",
+   "uv-uv-bhs-2.jpg",
+   "uv-uv-bhs-3.jpg",
+   "uv-uv-bhs-4.jpg"
+  ],
+  "featured": true
  },
  {
   "sku": "CLA-01",
@@ -2751,9 +2938,14 @@
   ],
   "tags": [],
   "price": "",
-  "desc": "<p>Marble plaques for columbarium niches, made to the specifications of each columbarium in Singapore. Includes engraved names in English and Chinese, dates, religious symbols and a porcelain photo.</p><p>Tell us the columbarium and niche, and we will advise on size, layout and installation.</p>",
-  "short": "Engraved marble niche plaque with porcelain photo.",
+  "desc": "<p>Marble plaques for columbarium niches, made to the specifications of each columbarium in Singapore. Includes engraved names in English and Chinese, dates, religious symbols and a porcelain photo.</p><p><strong>Choose your stone:</strong> Carrara, Bianco P, Pink Rosa, Thasso White, Royal Rosa Tea, Zhang Pu Green, Solid Black Granite, Red Granite, Blue Pearl Granite and Gold Star Granite. Lettering can be engraved in black, silver, gold or colour.</p><p>Tell us the columbarium and niche, and we will advise on size, layout and installation. Stone samples can be seen at our showroom.</p>",
+  "short": "Engraved marble or granite niche plaque with porcelain photo — ten stones to choose from.",
   "images": [
+   "plaque-stones-1.jpg",
+   "plaque-stones-chart.jpg",
+   "plaque-stones-2.jpg",
+   "plaque-stones-3.jpg",
+   "plaque-stones-4.jpg",
    "plaque-marble.jpg"
   ],
   "featured": false
