@@ -83,7 +83,7 @@ Already done locally:
 | Shop by faith | Product tags Buddhist & Taoist / Christian & Catholic / Free Thinker, each with an archive page |
 | Product page | Gallery with zoom/lightbox, ref no., price or enquiry block, an optional **“Notes for our team”** field (saved on the order line), reassurance list, accordions for details, personalisation or filling, and delivery |
 | Cart | Slide-out cart with quantity steppers; search covers names and refs (e.g. “PD1201” goes straight to the product) |
-| Checkout | Classic checkout restyled for the dark theme. PayNow / bank transfer and pay-at-showroom are on. Delivery is S$15, free over S$300, or self-collect. The paid rate is hidden once free delivery applies. |
+| Checkout | Classic checkout restyled for the dark theme. PayNow (UEN 201916068R) and pay-at-showroom are on. Delivery by Lalamove or Speedy (charge confirmed after ordering), or collect from the showroom. |
 | Services | Menu and category in the client's order: Exhumation, Sea Burial, Inland Ash Scattering, Opening Ceremony Plaque, Commemorative Plaque, Monk Prayer Services, Removal of Niches. All enquiry-only except ash scattering. Service pages have their own enquiry text, reassurances and “Speak with us” section. |
 | Plaques | Menu: Columbarium Marble, Italian Porcelain (with Polistampa shapes, PURA and design templates), **PURA ultra-thin photoceramic**, and the two commission plaques |
 | Art glass jewellery | Browsed on **GoldenFlower** (goldenflower.com.sg): linked from the Keepsake Jewellery menu, the home jewellery section, and a band on every keepsake jewellery page |
@@ -95,9 +95,9 @@ Checked in the browser on desktop (1440px) and mobile (375px), with no sideways 
 
 1. **Prices for the 113 “price on request” items**, or confirmation that they should stay enquiry-only.
 2. **Product names.** Many urn names are drafts made from codes and photos (e.g. WMDZ-107 → “White Marble Di Zang Urn”, SUW-107 → “Heart Sutra White Marble Urn”, the Keepsake Urn names). They need to be checked.
-3. **Showroom address, email and opening hours** go in Appearance → Memories Of Life. Without an address the site says “visits by appointment”.
-4. **Delivery rates.** S$15, and free over S$300, are placeholders.
-5. **Payments.** Add a card / PayNow gateway (Stripe, HitPay, etc.), and add real PayNow/bank details to the bank-transfer instructions.
+3. **Email and opening hours** go in Appearance → Memories Of Life. The showroom address (24 Boon Lay Way, #01-71 Trade Hub 21, Singapore 609969) is set, with a Get directions link on the Contact page.
+4. **Delivery** is by Lalamove or Speedy, with the charge confirmed after the order (checkout shows no amount); collection from the showroom is the other option. `dev/scripts/store-settings.php` holds the address, PayNow and delivery settings and is safe to re-run on staging.
+5. **Payments.** PayNow to UEN 201916068R (manual, via the bank-transfer method) and pay-at-showroom. A card gateway (Stripe, HitPay, etc.) could be added later.
 6. **Photos.** Several onyx urns only exist as advert-style images with text and sky backgrounds. Clean studio shots would lift those pages most. There are no photos yet of columbarium marble plaques; that product uses a porcelain plaque image for now.
 7. **Not included yet:** the stainless steel Tear Drop (TDSS), whose price is blanked out in the brochure; the art-glass jewellery catalogue (no prices); and the Leaning Heart Rose Gold (PD1530) and Heartfelt Gold (PD1050) pendants, which have no grid tile to crop.
 8. **Urn Verse** (added 10 Dec): 9 new urns — Psalm 23 (English and Chinese) and Heart Sutra, in white marble, pink onyx, jade green onyx and black — plus new photos on SUW-107. Stones are named from the photos (the black urn's material is unconfirmed); prices are on request. **Marble finishes** are on the Columbarium Marble Plaque page with the brochure's stone list. Not used yet from Drive: *Premium Urns 1–5*, *Material color*, *SUW-107 Urn* and the demo videos.

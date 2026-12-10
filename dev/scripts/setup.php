@@ -88,6 +88,9 @@ if ( $unc ) {
 	wp_update_term( $unc->term_id, 'product_cat', [ 'name' => 'Other' ] );
 }
 
+// Address, PayNow and delivery (kept separate so staging can re-run it).
+require __DIR__ . '/store-settings.php';
+
 // ── Theme ───────────────────────────────────────────────────────────────────
 switch_theme( 'mol-child' );
 foreach ( [ 'forme_header_style' => 'mol', 'forme_footer_columns' => 'mol', 'forme_show_search' => false, 'forme_show_theme_toggle' => false, 'forme_woo_show_cart' => false, 'forme_woo_show_account' => false, 'forme_woo_show_wishlist' => false ] as $k => $v ) {

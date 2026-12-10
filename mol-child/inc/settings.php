@@ -15,7 +15,7 @@ function mol_default_settings(): array {
 		'mobile'    => '9782 0262',
 		'whatsapp'  => '6597820262',
 		'email'     => '',
-		'address'   => '',
+		'address'   => "24 Boon Lay Way, #01-71\nTrade Hub 21\nSingapore 609969",
 		'hours'     => '',
 		'instagram' => 'memoriesoflife_sg',
 		'facebook'  => '',

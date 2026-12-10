@@ -496,6 +496,7 @@ add_shortcode( 'mol_contact', function () {
 	}
 	return mol_min( '<section class="mol-section mol-contact"><div class="mol-wrap">'
 		. '<ul class="mol-contact__grid">' . $html . '</ul>'
-		. '<div class="mol-contact__visit">' . mol_icon( 'pin', 22 ) . '<div><h2>Visit our showroom</h2><p>' . ( $addr ? nl2br( esc_html( $addr ) ) : 'Visits are by appointment, so we can give your family our full attention. Message us to arrange a time.' ) . '</p><p>' . esc_html( mol_opt( 'hours' ) ) . '</p></div></div>'
+		. '<div class="mol-contact__visit">' . mol_icon( 'pin', 22 ) . '<div><h2>Visit our showroom</h2><p>' . ( $addr ? nl2br( esc_html( $addr ) ) : 'Visits are by appointment, so we can give your family our full attention. Message us to arrange a time.' ) . '</p>' . ( mol_opt( 'hours' ) ? '<p>' . esc_html( mol_opt( 'hours' ) ) . '</p>' : '' )
+		. ( $addr ? '<a class="mol-link" href="' . esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( str_replace( "\n", ', ', $addr ) ) ) . '" target="_blank" rel="noopener">Get directions ' . mol_icon( 'arrow', 16 ) . '</a>' : '' ) . '</div></div>'
 		. '</div></section>' );
 } );

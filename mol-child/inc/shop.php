@@ -230,7 +230,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 		[ $jewel ? 'Filling & care' : 'Personalisation', $jewel
 			? '<p>Bring the ashes or hair to our showroom and we will fill and seal the keepsake for you, or we can send a filling kit with simple instructions. Wipe gently with a soft dry cloth; avoid perfume, chlorine and salt water.</p>'
 			: '<p>Most urns and plaques can be engraved with names in English and Chinese, dates, a short verse or a religious motif, and many can carry a porcelain photo. We send the artwork for your approval before production.</p>', false ],
-		[ 'Delivery & collection', '<p>We deliver across Singapore, or you can collect from us by appointment. For columbarium plaques and urn placement, our team can coordinate with the columbarium on your behalf. Lead times for personalised pieces vary — we will confirm when you order.</p>', false ],
+		[ 'Delivery & collection', '<p>We deliver across Singapore by Lalamove or Speedy. The delivery charge depends on the address and the piece, so we will confirm it with you before sending. You are also welcome to collect from our showroom at Trade Hub 21, Boon Lay.</p><p>For columbarium plaques and urn placement, our team can coordinate with the columbarium on your behalf. Lead times for personalised pieces vary — we will confirm when you order.</p>', false ],
 	];
 	}
 	echo '<div class="mol-accordions">';
@@ -252,6 +252,11 @@ add_filter( 'woocommerce_breadcrumb_defaults', function ( $d ) {
 } );
 
 // ── Store-wide ──────────────────────────────────────────────────────────────
+// Delivery is quoted after the order: show the rate without “Free” or a price.
+add_filter( 'woocommerce_cart_shipping_method_full_label', function ( $label, $method ) {
+	return in_array( $method->get_method_id(), [ 'flat_rate', 'local_pickup' ], true ) && 0.0 === (float) $method->get_cost() ? esc_html( $method->get_label() ) : $label;
+}, 10, 2 );
+
 // Once free delivery applies, don't also offer the paid rate.
 add_filter( 'woocommerce_package_rates', function ( $rates ) {
 	$free = array_filter( $rates, fn( $r ) => 'free_shipping' === $r->get_method_id() );
