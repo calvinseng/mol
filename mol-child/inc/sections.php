@@ -45,6 +45,11 @@ function mol_nav_tree(): array {
 				[ 'Italian Porcelain Plaques', mol_sku_link( 'IMP', 'memorial-plaques' ) ],
 				[ 'PURA Photoceramic', mol_sku_link( 'PURA', 'memorial-plaques' ) ],
 			],
+			'By faith' => [
+				[ 'Buddhist & Taoist', mol_sku_link( 'MP-BT', 'memorial-plaques' ) ],
+				[ 'Christian & Catholic', mol_sku_link( 'MP-CC', 'memorial-plaques' ) ],
+				[ 'Free Thinker', mol_sku_link( 'MP-FT', 'memorial-plaques' ) ],
+			],
 			'Commissions' => [
 				[ 'Opening Ceremony Plaques', mol_sku_link( 'OCP', 'memorial-plaques' ) ],
 				[ 'Commemorative Plaques', mol_sku_link( 'CMP', 'memorial-plaques' ) ],
@@ -126,7 +131,7 @@ add_shortcode( 'mol_header', function () {
 			<nav class="mol-nav" aria-label="Main"><ul><?php echo mol_nav(); ?></ul></nav>
 			<div class="mol-masthead__tools">
 				<button type="button" class="mol-iconbtn" data-mol-open="mol-search" aria-label="Search"><?php echo mol_icon( 'search', 21 ); ?></button>
-				<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
+				<?php if ( function_exists( 'wc_get_page_permalink' ) && mol_prices_on() ) : ?>
 				<a class="mol-iconbtn is-account" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="My account"><?php echo mol_icon( 'user', 21 ); ?></a>
 				<button type="button" class="mol-iconbtn" data-mol-open="mol-drawer" aria-label="Cart, <?php echo (int) $count; ?> items"><?php echo mol_icon( 'bag', 21 ); ?><span class="mol-count" data-mol-count data-count="<?php echo (int) $count; ?>"><?php echo (int) $count; ?></span></button>
 				<?php endif; ?>
@@ -218,17 +223,11 @@ add_shortcode( 'mol_hero', function () {
 } );
 
 add_shortcode( 'mol_pillars', function () {
-	$items = [
-		[ 'shield', 'Authorised NEA contractor', 'Columbarium and burial services' ],
-		[ 'chisel', 'Made in our workshop', 'Columbarium marble plaques' ],
-		[ 'feather', 'Personalised with care', 'Engraving, photos and verses' ],
-		[ 'leaf', 'Natural stone & Italian craft', 'Onyx, marble and porcelain' ],
-	];
-	$html = '';
-	foreach ( $items as [ $i, $t, $d ] ) {
-		$html .= '<li>' . mol_icon( $i, 28 ) . '<div><b>' . esc_html( $t ) . '</b><span>' . esc_html( $d ) . '</span></div></li>';
-	}
-	return '<section class="mol-pillars"><ul class="mol-wrap">' . $html . '</ul></section>';
+	return '<section class="mol-creed"><div class="mol-wrap">' . mol_rule()
+		. '<p>An authorised NEA contractor for columbarium and burial services. Our columbarium plaques are made and engraved '
+		. 'in our own workshop, and our urns are carved from natural onyx and marble, or hand-decorated in Italy — '
+		. '<em>each one personalised for the life it remembers.</em></p>'
+		. '</div></section>';
 } );
 
 add_shortcode( 'mol_collections', function () {
@@ -298,10 +297,10 @@ add_shortcode( 'mol_jewellery', function () {
 				<ul class="mol-ticks">
 					<li><?php echo mol_icon( 'check', 18 ); ?> We fill and seal your keepsake for you</li>
 					<li><?php echo mol_icon( 'check', 18 ); ?> Sterling, gold-tone and stainless steel finishes</li>
-					<li><?php echo mol_icon( 'check', 18 ); ?> Pendants from <?php echo esc_html( mol_money( 138 ) ); ?>, bracelet charms from <?php echo esc_html( mol_money( 330 ) ); ?></li>
+					<li><?php echo mol_icon( 'check', 18 ); ?> Pendants, bracelet charms and gentlemen’s bracelets</li>
 				</ul>
 				<div class="mol-actions">
-					<a class="mol-btn" href="<?php echo esc_url( mol_cat_link( 'keepsake-jewellery' ) ); ?>">Shop keepsake jewellery</a>
+					<a class="mol-btn" href="<?php echo esc_url( mol_cat_link( 'keepsake-jewellery' ) ); ?>">View keepsake jewellery</a>
 					<a class="mol-btn mol-btn--ghost" href="<?php echo esc_url( mol_artglass_url() ); ?>" target="_blank" rel="noopener">Art glass jewellery <span class="mol-ext"><?php echo mol_icon( 'arrow', 14 ); ?></span></a>
 				</div>
 			</div>
@@ -338,7 +337,7 @@ add_shortcode( 'mol_faith', function () {
 		$t     = get_term_by( 'slug', $slug, 'product_tag' );
 		$html .= '<li><a class="mol-faith__card" href="' . esc_url( mol_tag_link( $slug ) ) . '">' . mol_icon( $icon, 34 )
 			. '<h3>' . esc_html( $name ) . '</h3><p>' . esc_html( $text ) . '</p>'
-			. '<span class="mol-link">' . ( $t ? (int) $t->count . ' urns' : 'View urns' ) . ' ' . mol_icon( 'arrow', 16 ) . '</span></a></li>';
+			. '<span class="mol-link">' . ( $t ? (int) $t->count . ' urns & plaques' : 'View all' ) . ' ' . mol_icon( 'arrow', 16 ) . '</span></a></li>';
 	}
 	return '<section class="mol-section mol-faith"><div class="mol-wrap">'
 		. mol_heading( 'Choose by faith', 'Honouring every tradition', 'Many families look for an urn that reflects the beliefs of their loved one. Our team can also engrave religious texts, names in English and Chinese, and dates on most urns.' )
@@ -377,7 +376,7 @@ add_shortcode( 'mol_services', function () {
 					<div>
 						<p class="mol-eyebrow">Garden of Peace, Mandai</p>
 						<h3>Inland ash scattering</h3>
-						<p>From the application at the wake to guiding your family on the day, we handle each step — including ash collection and complimentary storage. <?php echo $ias ? '<b>' . esc_html( mol_money( (float) $ias->get_price() ) ) . '</b>, NEA fee included.' : ''; ?></p>
+						<p>From the application at the wake to guiding your family on the day, we handle each step — including ash collection and complimentary storage. The NEA scattering fee is included.</p>
 						<a class="mol-link" href="<?php echo esc_url( $ias ? get_permalink( $ias->get_id() ) : mol_cat_link( 'memorial-services' ) ); ?>">What the package includes <?php echo mol_icon( 'arrow', 16 ); ?></a>
 					</div>
 				</article>

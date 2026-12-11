@@ -118,6 +118,14 @@ function mol_is_enquiry( WC_Product $product ): bool {
 	return '' === $product->get_price();
 }
 
+/**
+ * Prices are hidden site-wide at the client's request (11 Dec 2026): every product is by enquiry.
+ * The prices stay stored in WooCommerce; define MOL_SHOW_PRICES as true in wp-config.php to bring them back.
+ */
+function mol_prices_on(): bool {
+	return defined( 'MOL_SHOW_PRICES' ) && MOL_SHOW_PRICES;
+}
+
 function mol_enquiry_text( WC_Product $product ): string {
 	return sprintf( "Hello Memories Of Life, I'd like to ask about the %s (%s): %s", $product->get_name(), $product->get_sku(), get_permalink( $product->get_id() ) );
 }
@@ -135,9 +143,9 @@ function mol_card( WC_Product $product, array $args = [] ): string {
 	if ( $gal ) {
 		$alt = wp_get_attachment_image( $gal[0], 'woocommerce_thumbnail', false, [ 'loading' => 'lazy', 'class' => 'mol-card__img mol-card__img--alt', 'alt' => '' ] );
 	}
-	$price = $enq
+	$price = ! mol_prices_on() ? '' : ( $enq
 		? '<span class="mol-price is-request">Price on request</span>'
-		: '<span class="mol-price">' . esc_html( mol_money( (float) wc_get_price_to_display( $product ) ) ) . '</span>';
+		: '<span class="mol-price">' . esc_html( mol_money( (float) wc_get_price_to_display( $product ) ) ) . '</span>' );
 
 	if ( $enq ) {
 		$cta = '<a class="mol-card__cta" href="' . esc_url( mol_wa( mol_enquiry_text( $product ) ) ) . '" target="_blank" rel="noopener">' . mol_icon( 'whatsapp', 15 ) . '<span>Enquire</span></a>';
@@ -152,7 +160,7 @@ function mol_card( WC_Product $product, array $args = [] ): string {
 		. '<div class="mol-card__body">'
 		. '<p class="mol-card__kind">' . esc_html( mol_product_kind( $product ) ) . '</p>'
 		. '<h3 class="mol-card__title"><a href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a></h3>'
-		. '<div class="mol-card__foot">' . $price . $cta . '</div>'
+		. '<div class="mol-card__foot' . ( $price ? '' : ' is-enquiry' ) . '">' . $price . $cta . '</div>'
 		. '</div></article>';
 }
 

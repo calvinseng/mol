@@ -110,7 +110,7 @@ add_action( 'wp_footer', function () {
 		</header>
 		<ul class="mol-menu__list"><?php echo mol_nav( 'list' ); // phpcs:ignore ?></ul>
 		<div class="mol-menu__foot">
-			<a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php echo mol_icon( 'user', 18 ); ?> My account</a>
+			<?php if ( mol_prices_on() ) : ?><a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php echo mol_icon( 'user', 18 ); ?> My account</a><?php endif; ?>
 			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php echo mol_icon( 'pin', 18 ); ?> Contact</a>
 			<?php if ( mol_opt( 'phone' ) ) : ?><a href="<?php echo esc_attr( mol_tel( mol_opt( 'phone' ) ) ); ?>"><?php echo mol_icon( 'phone', 18 ); ?> <?php echo esc_html( mol_opt( 'phone' ) ); ?></a><?php endif; ?>
 		</div>

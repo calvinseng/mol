@@ -2968,6 +2968,63 @@
   "featured": false
  },
  {
+  "sku": "MP-BT",
+  "name": "Buddhist & Taoist Columbarium Plaque",
+  "cats": [
+   "Memorial Plaques"
+  ],
+  "tags": [
+   "Buddhist & Taoist"
+  ],
+  "price": "",
+  "desc": "<p>Traditional Chinese layout: the ancestral hometown at the top corners, the name and title in the centre, dates of birth and passing in both the Gregorian and lunar calendars, and a porcelain portrait.</p><p>The plaques shown are samples. Choose from ten marble and granite stones, single or double plaques, and gold, silver or black lettering; we prepare the layout for your approval before engraving.</p>",
+  "short": "Traditional Chinese layout with hometown, lunar dates and porcelain portrait.",
+  "images": [
+   "plq-bt-1.jpg",
+   "plq-bt-2.jpg",
+   "plq-bt-3.jpg",
+   "plq-bt-4.jpg"
+  ],
+  "featured": true
+ },
+ {
+  "sku": "MP-CC",
+  "name": "Christian & Catholic Columbarium Plaque",
+  "cats": [
+   "Memorial Plaques"
+  ],
+  "tags": [
+   "Christian & Catholic"
+  ],
+  "price": "",
+  "desc": "<p>A cross, “In Loving Memory Of”, names in English and Chinese, the dates of birth and of being called home, a favourite verse of scripture, and a porcelain portrait.</p><p>The plaques shown are samples. Choose from ten marble and granite stones, single or double plaques, and gold, silver or black lettering; we prepare the layout for your approval before engraving.</p>",
+  "short": "Cross, scripture verse, English and Chinese names, porcelain portrait.",
+  "images": [
+   "plq-cc-1.jpg",
+   "plq-cc-2.jpg",
+   "plq-cc-3.jpg"
+  ],
+  "featured": true
+ },
+ {
+  "sku": "MP-FT",
+  "name": "Free Thinker Columbarium Plaque",
+  "cats": [
+   "Memorial Plaques"
+  ],
+  "tags": [
+   "Free Thinker"
+  ],
+  "price": "",
+  "desc": "<p>A personal layout without religious symbols: names in English and Chinese, dates, a few words from the family, and a porcelain portrait — or a gentle motif, such as the moon and angel for a child.</p><p>The plaques shown are samples. Choose from ten marble and granite stones, single or double plaques, and gold, silver or black lettering; we prepare the layout for your approval before engraving.</p>",
+  "short": "Personal layout with names, dates, a message from the family and a portrait.",
+  "images": [
+   "plq-ft-1.jpg",
+   "plq-ft-2.jpg"
+  ],
+  "featured": true
+ },
+ {
   "sku": "EXH",
   "name": "Exhumation",
   "cats": [

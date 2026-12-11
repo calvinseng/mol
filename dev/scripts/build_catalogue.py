@@ -484,6 +484,27 @@ add('PURA', 'PURA Ultra-Thin Photoceramic', [PL],
      save(padded(Image.open(find(POL, 'Pura.jpg')).convert('RGB'), PANEL), 'pura-2'), italy[1]],
     '', [], False, short='Pure porcelain photo, 1 mm thin — applied straight onto marble or granite.')
 
+# Columbarium plaque samples by faith (brochure pp. 24–28; names and photos on them are samples).
+PL_NOTE = ('<p>The plaques shown are samples. Choose from ten marble and granite stones, single or double plaques, '
+           'and gold, silver or black lettering; we prepare the layout for your approval before engraving.</p>')
+add('MP-BT', 'Buddhist & Taoist Columbarium Plaque', [PL],
+    '<p>Traditional Chinese layout: the ancestral hometown at the top corners, the name and title in the centre, '
+    'dates of birth and passing in both the Gregorian and lunar calendars, and a porcelain portrait.</p>' + PL_NOTE,
+    [save(bcrop(24, (.365, .582, .567, .924), PANEL), 'plq-bt-1'), save(bcrop(24, (.584, .637, .970, .927), PANEL), 'plq-bt-2'),
+     save(bcrop(25, (.400, .570, .573, .930), PANEL), 'plq-bt-3'), save(bcrop(25, (.575, .643, .967, .939), PANEL), 'plq-bt-4')],
+    '', [BT], True, short='Traditional Chinese layout with hometown, lunar dates and porcelain portrait.')
+add('MP-CC', 'Christian & Catholic Columbarium Plaque', [PL],
+    '<p>A cross, “In Loving Memory Of”, names in English and Chinese, the dates of birth and of being called home, '
+    'a favourite verse of scripture, and a porcelain portrait.</p>' + PL_NOTE,
+    [save(bcrop(28, (.068, .419, .713, .825), PANEL), 'plq-cc-1'), save(bcrop(28, (.068, .480, .350, .830), PANEL), 'plq-cc-2'),
+     save(bcrop(28, (.363, .419, .713, .800), PANEL), 'plq-cc-3')],
+    '', [CC], True, short='Cross, scripture verse, English and Chinese names, porcelain portrait.')
+add('MP-FT', 'Free Thinker Columbarium Plaque', [PL],
+    '<p>A personal layout without religious symbols: names in English and Chinese, dates, a few words from the family, '
+    'and a porcelain portrait — or a gentle motif, such as the moon and angel for a child.</p>' + PL_NOTE,
+    [save(bcrop(26, (.481, .448, .927, .924), PANEL), 'plq-ft-1'), save(bcrop(27, (.525, .448, .970, .950), PANEL), 'plq-ft-2')],
+    '', [FT], True, short='Personal layout with names, dates, a message from the family and a portrait.')
+
 # Commission plaques sit under both Memorial Plaques and Memorial Services.
 add('OCP', 'Opening Ceremony Plaque', [SV, PL],
     '<p>We take on commission projects such as engraved opening ceremony plaques, in English and Chinese, with symbols '

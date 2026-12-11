@@ -253,21 +253,9 @@ header.mol-header, .wp-block-template-part.mol-header { position: sticky; top: 0
 }
 
 /* Pillars */
-.mol-pillars { border-block: 1px solid var(--mol-line); background: var(--mol-surface); }
-.mol-pillars ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 auto; padding-block: 0; list-style: none; }
-.mol-pillars li { display: flex; align-items: center; gap: 16px; padding: 30px 24px; color: var(--mol-teal); }
-.mol-pillars li + li { border-left: 1px solid var(--mol-line); }
-.mol-pillars b { display: block; font-family: var(--mol-sans); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mol-ink); margin-bottom: 4px; }
-.mol-pillars span { display: block; font-size: 16px; color: var(--mol-muted); line-height: 1.4; }
 @media (max-width: 1000px) {
-	.mol-pillars ul { grid-template-columns: 1fr 1fr; }
-	.mol-pillars li:nth-child(3) { border-left: 0; }
-	.mol-pillars li:nth-child(n+3) { border-top: 1px solid var(--mol-line); }
 }
 @media (max-width: 560px) {
-	.mol-pillars ul { grid-template-columns: 1fr; padding: 0; }
-	.mol-pillars li { border-left: 0 !important; padding: 20px var(--mol-gutter); }
-	.mol-pillars li + li { border-top: 1px solid var(--mol-line); }
 }
 
 /* Collection tiles */
@@ -661,3 +649,12 @@ body.mol-locked { overflow: hidden; }
 .mol-nav__drop .mol-ext { color: var(--mol-sky); margin-left: 4px; }
 .mol-artglass { border-top: 1px solid var(--mol-line); }
 .mol-artglass .mol-story__img img { background: var(--mol-panel); }
+
+/* Enquiry-only cards (no price): the button sits on its own */
+.mol-card__foot.is-enquiry { justify-content: flex-start; }
+
+/* ── Creed (home, under the hero) ──────────────────────────────────────── */
+.mol-creed { padding-block: clamp(56px, 7vw, 96px); text-align: center; border-bottom: 1px solid var(--mol-line); }
+.mol-creed .mol-rule { color: var(--mol-teal); margin-bottom: 28px; }
+.mol-creed p { max-width: 900px; margin: 0 auto; font-family: var(--mol-serif); font-size: clamp(21px, 2.3vw, 29px); line-height: 1.55; color: var(--mol-ink-2); text-wrap: balance; }
+.mol-creed em { color: var(--mol-sky); }

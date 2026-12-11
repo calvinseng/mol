@@ -26,8 +26,21 @@ add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
 	return $args;
 } );
 
+// No prices on the site (see mol_prices_on): blank every price, so nothing can be bought or shown —
+// including product schema, the Store API and price sorting.
+if ( ! mol_prices_on() ) {
+	foreach ( [ 'price', 'regular_price', 'sale_price' ] as $f ) {
+		add_filter( "woocommerce_product_get_{$f}", '__return_empty_string', 999 );
+		add_filter( "woocommerce_product_variation_get_{$f}", '__return_empty_string', 999 );
+	}
+	add_filter( 'woocommerce_is_purchasable', '__return_false', 999 );
+	add_filter( 'woocommerce_catalog_orderby', function ( $o ) {
+		unset( $o['price'], $o['price-desc'] );
+		return $o;
+	} );
+}
 // Price HTML for products sold by enquiry.
-add_filter( 'woocommerce_empty_price_html', fn() => '<span class="mol-price is-request">Price on request</span>' );
+add_filter( 'woocommerce_empty_price_html', fn() => mol_prices_on() ? '<span class="mol-price is-request">Price on request</span>' : '' );
 
 // ── Search also matches SKUs (e.g. “PD1201”, “GL4-107”) ─────────────────────
 add_filter( 'posts_search', function ( $search, $q ) {
@@ -100,7 +113,7 @@ add_action( 'woocommerce_before_main_content', function () {
 // Shop page and tag archives have no description of their own.
 add_action( 'woocommerce_archive_description', function () {
 	if ( is_shop() && ! is_search() ) {
-		echo '<div class="term-description"><p>Cremation urns, keepsakes, jewellery and memorial plaques — chosen and made with care. Pieces marked “price on request” are personalised or made to order; send us a message and we will reply with details.</p></div>';
+		echo '<div class="term-description"><p>Cremation urns, keepsakes, jewellery and memorial plaques — chosen and made with care. Many pieces are personalised or made to order — send us a message and we will reply with details.</p></div>';
 	}
 }, 5 );
 

@@ -104,3 +104,8 @@ Checked in the browser on desktop (1440px) and mobile (375px), with no sideways 
 9. **Images held back on purpose.** Plaque design samples and a niche photo that show what may be real people's names and dates (Wong Fot Keng / Kong Kin Wah, the Chinese couple design, Dr Gloria Loke / Dr Gordon Ku) — only use with the family's consent. The easel memorial-board pictures are third-party stock (one carries a Zazzle watermark).
 10. **Service photos** (exhumation, sea burial, monk prayer, niches, commission plaques) are cropped from the low-resolution brochure and look soft at full size. Original photos would help. Service descriptions are written from the brochure and need the client's check.
 11. Copy on the home and Our Story pages is written from the company blurb and brochures. The client should read it over.
+
+### 11 Dec 2026 — client feedback
+- **Prices hidden site-wide** (Adeline: "take out all pricing"). Prices stay stored in WooCommerce but are blanked by `mol_prices_on()` in `inc/helpers.php`; every product shows WhatsApp / call enquiry only, and the cart, account and price sorting are hidden. To bring prices back, add `define( 'MOL_SHOW_PRICES', true );` to wp-config.php.
+- **Trust strip** under the hero replaced with a single serif statement (`[mol_pillars]` → `.mol-creed`), as the icon list looked templated.
+- **Columbarium plaques by faith**: MP-BT, MP-CC, MP-FT, using the sample plaques from the Plaque & Urn brochure (pp. 24–28), which Adeline confirmed are the ones to use. Also under Memorial Plaques → By faith in the menu.
