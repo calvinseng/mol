@@ -167,9 +167,30 @@
 		update();
 	});
 
+	/* ── Book a visit: compose a WhatsApp message (nothing is stored on the site) ── */
+	$$('form[data-mol-book]').forEach(function (form) {
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var f = form.elements;
+			var topics = $$('input[name=topics]:checked', form).map(function (c) { return c.value; });
+			var date = f.date.value ? new Date(f.date.value + 'T00:00').toLocaleDateString('en-SG', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '';
+			var lines = [
+				'Hello Memories Of Life, I would like to book a visit to The Memorial Hub.',
+				'',
+				'Name: ' + f.name.value.trim(),
+				'Phone: ' + f.phone.value.trim(),
+				'Preferred: ' + date + ', ' + f.time.value,
+				'People: ' + f.people.value
+			];
+			if (topics.length) lines.push('Interested in: ' + topics.join(', '));
+			if (f.note.value.trim()) lines.push('Note: ' + f.note.value.trim());
+			window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+		});
+	});
+
 	/* ── Reveal on scroll ──────────────────────────────────────────────── */
 	if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		var targets = $$('.mol-head, .mol-tiles > li, .mol-faith__grid > li, .mol-service, .mol-steps > li, .mol-story__grid > *, .mol-quote blockquote, .mol-prose__grid > *, .mol-cta__grid > *, .mol-grid--4 > li');
+		var targets = $$('.mol-head, .mol-tiles > li, .mol-needs__grid > li, .mol-cards > li, .mol-shapes__grid > li, .mol-reviews__grid > li, .mol-faith__grid > li, .mol-service, .mol-steps > li, .mol-story__grid > *, .mol-quote blockquote, .mol-prose__grid > *, .mol-cta__grid > *, .mol-grid--4 > li');
 		var io = new IntersectionObserver(function (entries) {
 			entries.forEach(function (en) {
 				if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }

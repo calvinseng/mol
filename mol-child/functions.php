@@ -23,6 +23,7 @@ require_once MOL_DIR . '/inc/sections.php';
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once MOL_DIR . '/inc/shop.php';
 	require_once MOL_DIR . '/inc/cart.php';
+	require_once MOL_DIR . '/inc/pages.php';
 }
 
 add_action( 'wp_enqueue_scripts', function () {

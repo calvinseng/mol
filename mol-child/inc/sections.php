@@ -44,6 +44,7 @@ function mol_nav_tree(): array {
 				[ 'Columbarium Marble Plaques', mol_sku_link( 'MP', 'memorial-plaques' ) ],
 				[ 'Italian Porcelain Plaques', mol_sku_link( 'IMP', 'memorial-plaques' ) ],
 				[ 'PURA Photoceramic', mol_sku_link( 'PURA', 'memorial-plaques' ) ],
+				[ 'Porcelain Photos', home_url( '/porcelain-photos/' ) ],
 			],
 			'By faith' => [
 				[ 'Buddhist & Taoist', mol_sku_link( 'MP-BT', 'memorial-plaques' ) ],
@@ -59,7 +60,7 @@ function mol_nav_tree(): array {
 			'Other services' => [
 				[ 'Exhumation', mol_sku_link( 'EXH', 'memorial-services' ) ],
 				[ 'Sea Burial', mol_sku_link( 'SEA', 'memorial-services' ) ],
-				[ 'Inland Ash Scattering', mol_sku_link( 'IAS', 'memorial-services' ) ],
+				[ 'Inland Ash Scattering', home_url( '/inland-ash-scattering/' ) ],
 				[ 'Monk Prayer Services', mol_sku_link( 'MNK', 'memorial-services' ) ],
 				[ 'Removal of Niches', mol_sku_link( 'NIC', 'memorial-services' ) ],
 			],
@@ -68,7 +69,17 @@ function mol_nav_tree(): array {
 				[ 'Commemorative Plaque', mol_sku_link( 'CMP', 'memorial-services' ) ],
 			],
 		] ],
-		[ 'Our Story', home_url( '/our-story/' ), [] ],
+		[ 'Memorial Hub', home_url( '/memorial-hub/' ), [
+			'Visit us' => [
+				[ 'The Memorial Hub', home_url( '/memorial-hub/' ) ],
+				[ 'Book a visit', home_url( '/memorial-hub/#book' ) ],
+				[ 'Contact', home_url( '/contact/' ) ],
+			],
+			'Guidance' => [
+				[ 'Family Guidance Centre', home_url( '/family-guidance/' ) ],
+				[ 'Our Story', home_url( '/our-story/' ) ],
+			],
+		] ],
 	];
 }
 
@@ -116,7 +127,7 @@ add_shortcode( 'mol_header', function () {
 	?>
 	<div class="mol-topbar">
 		<div class="mol-wrap">
-			<p>Authorised NEA contractor for columbarium &amp; burial services</p>
+			<p><a href="<?php echo esc_url( home_url( '/memorial-hub/' ) ); ?>">Visit The Memorial Hub · Trade Hub 21, Boon Lay</a></p>
 			<ul>
 				<?php if ( $phone ) : ?><li><a href="<?php echo esc_attr( mol_tel( $phone ) ); ?>"><?php echo mol_icon( 'phone', 14 ); ?> <?php echo esc_html( $phone ); ?></a></li><?php endif; ?>
 				<?php if ( mol_opt( 'whatsapp' ) ) : ?><li><a href="<?php echo esc_url( mol_wa() ); ?>" target="_blank" rel="noopener"><?php echo mol_icon( 'whatsapp', 14 ); ?> WhatsApp</a></li><?php endif; ?>
@@ -377,7 +388,7 @@ add_shortcode( 'mol_services', function () {
 						<p class="mol-eyebrow">Garden of Peace, Mandai</p>
 						<h3>Inland ash scattering</h3>
 						<p>From the application at the wake to guiding your family on the day, we handle each step — including ash collection and complimentary storage. The NEA scattering fee is included.</p>
-						<a class="mol-link" href="<?php echo esc_url( $ias ? get_permalink( $ias->get_id() ) : mol_cat_link( 'memorial-services' ) ); ?>">What the package includes <?php echo mol_icon( 'arrow', 16 ); ?></a>
+						<a class="mol-link" href="<?php echo esc_url( home_url( '/inland-ash-scattering/' ) ); ?>">What the package includes <?php echo mol_icon( 'arrow', 16 ); ?></a>
 					</div>
 				</article>
 			</div>

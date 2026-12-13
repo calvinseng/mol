@@ -578,4 +578,23 @@ for fo, fi, key in site:
     im.thumbnail((2000, 2000), Image.LANCZOS)
     im.save(os.path.join(SITE_IMG, key + '.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
 
+# Images for the landing pages (Memorial Hub, IAS, Porcelain Photos).
+def site_save(im, key, side=1600):
+    im = ImageOps.exif_transpose(im).convert('RGB')
+    im.thumbnail((side, side), Image.LANCZOS)
+    im.save(os.path.join(SITE_IMG, key + '.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
+
+
+for fi, key in [('5.jpg', 'ias-garden'), ('8.jpg', 'ias-stones'), ('6.jpg', 'ias-walk')]:
+    site_save(Image.open(find('GOS @ Mandai', fi)), key)
+for page, box, key in [(29, (.055, .175, .315, .635), 'pp-oval'), (29, (.680, .175, .935, .635), 'pp-rect'),
+                       (30, (.040, .180, .385, .640), 'pp-heart'), (30, (.645, .180, .935, .690), 'pp-bohemia'),
+                       (29, (.080, .705, .300, .915), 'pp-rim-oval'), (29, (.700, .705, .910, .915), 'pp-rim-rect')]:
+    site_save(padded(bcrop(page, box), (247, 243, 236)), key, 1000)
+# Tree of Life brochure: the top banner and the hand photo only (the lower panel prints prices).
+tol = Image.open(os.path.join(SITE_IMG, 'scene-treeoflife.jpg')).convert('RGB')
+w, h = tol.size
+site_save(tol.crop((0, 0, w, int(h * .436))), 'tol-banner')
+site_save(tol.crop((int(w * .68), int(h * .44), w, int(h * .772))), 'tol-hand')
+
 print(len(products), 'products;', sum(1 for p in products if p['price']), 'priced')

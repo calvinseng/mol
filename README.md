@@ -109,3 +109,15 @@ Checked in the browser on desktop (1440px) and mobile (375px), with no sideways 
 - **Prices hidden site-wide** (Adeline: "take out all pricing"). Prices stay stored in WooCommerce but are blanked by `mol_prices_on()` in `inc/helpers.php`; every product shows WhatsApp / call enquiry only, and the cart, account and price sorting are hidden. To bring prices back, add `define( 'MOL_SHOW_PRICES', true );` to wp-config.php.
 - **Trust strip** under the hero replaced with a single serif statement (`[mol_pillars]` → `.mol-creed`), as the icon list looked templated.
 - **Columbarium plaques by faith**: MP-BT, MP-CC, MP-FT, using the sample plaques from the Plaque & Urn brochure (pp. 24–28), which Adeline confirmed are the ones to use. Also under Memorial Plaques → By faith in the menu.
+
+### 13 Dec 2026 — colour theme and landing pages
+- **Colour theme** switched from dark to warm ivory, charcoal and antique gold (client reference). The tokens are at the top of `mol.css`; `--mol-teal` / `--mol-sky` now hold the golds.
+- **New pages** (`inc/pages.php`, created by `dev/scripts/landing-pages.php`, safe to re-run on staging):
+  - `/memorial-hub/` — The Memorial Hub showroom: intro, what you can see, virtual tour (when set), address / hours / parking / map, appointment form (sends a WhatsApp message; nothing stored), Google reviews. Suitable as the Google Ads landing page.
+  - `/family-guidance/` — Family Guidance Centre: six "where are you now?" needs, a comparison table, and an after-cremation checklist.
+  - `/inland-ash-scattering/` — full IAS landing page with the keepsake message and the Tree of Life / Golden Flowers keepsakes. The IAS product page links to it.
+  - `/porcelain-photos/` — shapes and sizes (brochure pp. 29–30), gold rims, PURA, how to order.
+- **Home**: Memorial Hub band after the collections, and a Google reviews section. Top bar links to the Hub; the nav has a Memorial Hub menu (replacing Our Story, which moved inside it).
+- **Settings** (Appearance → Memories Of Life): parking, virtual tour link, Google reviews link, and reviews to show (one per line: `Name | stars | text`).
+- **Showroom photos**: drop JPGs into `mol-child/assets/img/hub/` (hub-01.jpg …). They fill the Hub gallery and replace the placeholder images.
+- **Still needed from the client**: showroom photos (originals), opening hours, parking details to confirm, Google Business link and reviews, a virtual tour video if any, the open-book "Remembrance — Chapters of Life" plaque photos (originals), and product photos for the Tree of Life keepsake urn K1100 and pendant PD1470.

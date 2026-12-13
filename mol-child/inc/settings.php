@@ -19,6 +19,10 @@ function mol_default_settings(): array {
 		'hours'     => '',
 		'instagram' => 'memoriesoflife_sg',
 		'facebook'  => '',
+		'parking'   => 'Parking is available at Trade Hub 21.',
+		'tour'      => '',
+		'reviews_url' => '',
+		'reviews'   => '',
 	];
 }
 
@@ -39,7 +43,7 @@ add_action( 'admin_post_mol_save', function () {
 	$out = [];
 	foreach ( array_keys( mol_default_settings() ) as $k ) {
 		$v         = $in[ $k ] ?? '';
-		$out[ $k ] = 'email' === $k ? sanitize_email( $v ) : ( 'address' === $k ? sanitize_textarea_field( $v ) : sanitize_text_field( $v ) );
+		$out[ $k ] = 'email' === $k ? sanitize_email( $v ) : ( in_array( $k, [ 'address', 'reviews' ], true ) ? sanitize_textarea_field( $v ) : ( in_array( $k, [ 'tour', 'reviews_url', 'facebook' ], true ) ? esc_url_raw( $v ) : sanitize_text_field( $v ) ) );
 	}
 	$out['whatsapp'] = preg_replace( '/\D/', '', $out['whatsapp'] );
 	update_option( 'mol_settings', $out, false );
@@ -57,6 +61,10 @@ function mol_render_settings(): void {
 		'hours'     => [ 'Opening hours', '' ],
 		'instagram' => [ 'Instagram handle', 'Without the @.' ],
 		'facebook'  => [ 'Facebook page URL', '' ],
+		'parking'   => [ 'Parking', 'Shown on the Memorial Hub page.' ],
+		'tour'      => [ 'Virtual tour link', 'A YouTube video or 360° tour URL. Shown on the Memorial Hub page when set.' ],
+		'reviews_url' => [ 'Google reviews link', 'Your Google Business “Read reviews” link.' ],
+		'reviews'   => [ 'Google reviews to show', 'One per line: Name | stars (1–5) | review text. Copy them from your Google Business profile.' ],
 	];
 	?>
 	<div class="wrap">
@@ -70,8 +78,8 @@ function mol_render_settings(): void {
 				<tr>
 					<th scope="row"><label for="mol-<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $label ); ?></label></th>
 					<td>
-						<?php if ( 'address' === $k ) : ?>
-							<textarea id="mol-<?php echo esc_attr( $k ); ?>" name="mol[<?php echo esc_attr( $k ); ?>]" rows="3" class="large-text"><?php echo esc_textarea( mol_opt( $k ) ); ?></textarea>
+						<?php if ( in_array( $k, [ 'address', 'reviews' ], true ) ) : ?>
+							<textarea id="mol-<?php echo esc_attr( $k ); ?>" name="mol[<?php echo esc_attr( $k ); ?>]" rows="<?php echo 'reviews' === $k ? 8 : 3; ?>" class="large-text"><?php echo esc_textarea( mol_opt( $k ) ); ?></textarea>
 						<?php else : ?>
 							<input id="mol-<?php echo esc_attr( $k ); ?>" name="mol[<?php echo esc_attr( $k ); ?>]" value="<?php echo esc_attr( mol_opt( $k ) ); ?>" class="regular-text">
 						<?php endif; ?>

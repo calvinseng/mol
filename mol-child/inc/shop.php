@@ -26,6 +26,14 @@ add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
 	return $args;
 } );
 
+// The IAS product points to its full landing page.
+add_action( 'woocommerce_single_product_summary', function () {
+	global $product;
+	if ( $product && 'IAS' === $product->get_sku() ) {
+		echo '<p class="mol-pdp__guide"><a class="mol-link" href="' . esc_url( home_url( '/inland-ash-scattering/' ) ) . '">Read our full guide to inland ash scattering ' . mol_icon( 'arrow', 14 ) . '</a></p>'; // phpcs:ignore
+	}
+}, 22 );
+
 // No prices on the site (see mol_prices_on): blank every price, so nothing can be bought or shown —
 // including product schema, the Store API and price sorting.
 if ( ! mol_prices_on() ) {

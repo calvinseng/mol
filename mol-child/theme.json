@@ -7,47 +7,47 @@
 				{
 					"slug": "rich-black",
 					"name": "Charcoal",
-					"color": "#161415"
+					"color": "#F7F3EC"
 				},
 				{
 					"slug": "off-white",
 					"name": "Ivory",
-					"color": "#F3EFE8"
+					"color": "#2B2522"
 				},
 				{
 					"slug": "primary-accent",
 					"name": "Teal",
-					"color": "#00B1C5"
+					"color": "#A8844F"
 				},
 				{
 					"slug": "gold-pale",
 					"name": "Sky",
-					"color": "#AAD5F2"
+					"color": "#94713D"
 				},
 				{
 					"slug": "surface",
 					"name": "Surface",
-					"color": "#1F1C1D"
+					"color": "#EFE8DD"
 				},
 				{
 					"slug": "cream",
 					"name": "Raised",
-					"color": "#272324"
+					"color": "#FFFDF9"
 				},
 				{
 					"slug": "muted",
 					"name": "Muted",
-					"color": "#A8A19A"
+					"color": "#82766C"
 				},
 				{
 					"slug": "border",
 					"name": "Line",
-					"color": "#34302F"
+					"color": "#DDD3C5"
 				},
 				{
 					"slug": "bark-mid",
 					"name": "Logo Charcoal",
-					"color": "#231F20"
+					"color": "#EBE3D6"
 				}
 			]
 		},
@@ -58,8 +58,8 @@
 	},
 	"styles": {
 		"color": {
-			"background": "#161415",
-			"text": "#F3EFE8"
+			"background": "#F7F3EC",
+			"text": "#2B2522"
 		},
 		"typography": {
 			"fontFamily": "'EB Garamond', Georgia, serif",
@@ -69,11 +69,11 @@
 		"elements": {
 			"link": {
 				"color": {
-					"text": "#F3EFE8"
+					"text": "#2B2522"
 				},
 				":hover": {
 					"color": {
-						"text": "#AAD5F2"
+						"text": "#94713D"
 					}
 				}
 			},
@@ -97,8 +97,8 @@
 			},
 			"button": {
 				"color": {
-					"background": "#F3EFE8",
-					"text": "#161415"
+					"background": "#2B2522",
+					"text": "#F7F3EC"
 				},
 				"border": {
 					"radius": "0"

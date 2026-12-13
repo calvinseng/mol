@@ -64,6 +64,7 @@ $sc   = fn( string $s ) => "<!-- wp:shortcode -->\n$s\n<!-- /wp:shortcode -->\n"
 $home = mol_page( 'home', 'Home', $sc( '[mol_hero]' ) . $sc( '[mol_pillars]' ) . $sc( '[mol_collections]' ) . $sc( '[mol_featured]' ) . $sc( '[mol_jewellery]' ) . $sc( '[mol_faith]' ) . $sc( '[mol_services]' ) . $sc( '[mol_quote]' ) . $sc( '[mol_process]' ) . $sc( '[mol_contact_band]' ) );
 mol_page( 'our-story', 'Our Story', $sc( '[mol_page_hero eyebrow="Our story" title="The Memorial Specialist" lead="Helping Singapore families remember, with care and craftsmanship." img="scene-onyx.jpg"]' ) . $sc( '[mol_story]' ), 'page-landing' );
 mol_page( 'contact', 'Contact', $sc( '[mol_page_hero eyebrow="Contact" title="We are here for you" lead="Call, message or visit — our team will gently guide you."]' ) . $sc( '[mol_contact]' ) . $sc( '[mol_contact_band]' ), 'page-landing' );
+require __DIR__ . '/landing-pages.php';
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home );
 $sample = get_page_by_path( 'sample-page' );
