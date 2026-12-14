@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function mol_default_settings(): array {
 	return [
 		'phone'     => '6334 7448',
-		'mobile'    => '9782 0262',
-		'whatsapp'  => '6597820262',
+		'mobile'    => '8613 3338',
+		'whatsapp'  => '6586133338',
 		'email'     => '',
 		'address'   => "24 Boon Lay Way, #01-71\nTrade Hub 21\nSingapore 609969",
 		'hours'     => '',
@@ -55,8 +55,8 @@ add_action( 'admin_post_mol_save', function () {
 function mol_render_settings(): void {
 	$labels = [
 		'phone'     => [ 'Office phone', 'Shown in the header and footer.' ],
-		'mobile'    => [ 'Mobile', 'Shown on service pages.' ],
-		'whatsapp'  => [ 'WhatsApp number', 'With country code, digits only (e.g. 6597820262). Powers every “Enquire” button.' ],
+		'mobile'    => [ 'WhatsApp number (display)', 'Shown next to WhatsApp buttons, e.g. 8613 3338.' ],
+		'whatsapp'  => [ 'WhatsApp number', 'With country code, digits only (e.g. 6586133338). Powers every “Enquire” button.' ],
 		'email'     => [ 'Email', '' ],
 		'address'   => [ 'Showroom address', 'Leave empty to show “by appointment”.' ],
 		'hours'     => [ 'Opening hours', '' ],
