@@ -21,6 +21,7 @@ function mol_default_settings(): array {
 		'facebook'  => '',
 		'parking'   => 'Parking is available at Trade Hub 21.',
 		'tour'      => '',
+		'place_id'  => 'ChIJbamSYgIR2jER7UWsNBqU_Sw',
 		'reviews_url' => '',
 		'reviews'   => '',
 	];
@@ -63,6 +64,7 @@ function mol_render_settings(): void {
 		'facebook'  => [ 'Facebook page URL', '' ],
 		'parking'   => [ 'Parking', 'Shown on the Memorial Hub page.' ],
 		'tour'      => [ 'Virtual tour link', 'A YouTube video or 360° tour URL. Shown on the Memorial Hub page when set.' ],
+		'place_id'  => [ 'Google Place ID', 'Used to pull your latest Google reviews onto the site (refreshed twice a day). The API key lives in wp-config.php as MOL_PLACES_KEY.' ],
 		'reviews_url' => [ 'Google reviews link', 'Your Google Business “Read reviews” link.' ],
 		'reviews'   => [ 'Google reviews to show', 'One per line: Name | stars (1–5) | review text. Copy them from your Google Business profile.' ],
 	];

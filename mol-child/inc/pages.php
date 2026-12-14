@@ -27,7 +27,7 @@ function mol_maps_url(): string {
 }
 
 function mol_reviews_url(): string {
-	return mol_opt( 'reviews_url' ) ?: mol_maps_url();
+	return mol_opt( 'reviews_url' ) ?: ( mol_google_reviews()['url'] ?? '' ) ?: mol_maps_url();
 }
 
 /** Two-column image + copy block. */
@@ -61,33 +61,109 @@ function mol_wa_btn( string $label, string $text, string $class = 'mol-btn' ): s
 // Google reviews
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Google reviews from the Places API (New). Needs MOL_PLACES_KEY in wp-config.php
+ * and a Place ID in Appearance → Memories Of Life. Cached for 12 hours; a failed
+ * call is cached for an hour so a bad key never slows every page down.
+ */
+function mol_google_reviews(): array {
+	$key   = defined( 'MOL_PLACES_KEY' ) ? (string) MOL_PLACES_KEY : '';
+	$place = mol_opt( 'place_id' );
+	if ( '' === $key || '' === $place ) {
+		return [];
+	}
+	$cache = 'mol_greviews_' . md5( $place );
+	$hit   = get_transient( $cache );
+	if ( is_array( $hit ) ) {
+		return $hit;
+	}
+	$res  = wp_remote_get( 'https://places.googleapis.com/v1/places/' . rawurlencode( $place ) . '?languageCode=en', [
+		'timeout' => 6,
+		'headers' => [
+			'X-Goog-Api-Key'   => $key,
+			'X-Goog-FieldMask' => 'rating,userRatingCount,googleMapsUri,reviews',
+		],
+	] );
+	$data = is_wp_error( $res ) ? null : json_decode( wp_remote_retrieve_body( $res ), true );
+	if ( 200 !== (int) wp_remote_retrieve_response_code( $res ) || ! is_array( $data ) ) {
+		set_transient( $cache, [], HOUR_IN_SECONDS );
+		return [];
+	}
+	$out = [
+		'rating'  => (float) ( $data['rating'] ?? 0 ),
+		'count'   => (int) ( $data['userRatingCount'] ?? 0 ),
+		'url'     => (string) ( $data['googleMapsUri'] ?? '' ),
+		'reviews' => [],
+	];
+	foreach ( (array) ( $data['reviews'] ?? [] ) as $r ) {
+		$text = trim( (string) ( $r['originalText']['text'] ?? $r['text']['text'] ?? '' ) );
+		if ( '' === $text ) {
+			continue;
+		}
+		$out['reviews'][] = [
+			'name'  => (string) ( $r['authorAttribution']['displayName'] ?? '' ),
+			'link'  => (string) ( $r['authorAttribution']['uri'] ?? '' ),
+			'stars' => max( 1, min( 5, (int) ( $r['rating'] ?? 5 ) ) ),
+			'when'  => (string) ( $r['relativePublishTimeDescription'] ?? '' ),
+			'text'  => $text,
+		];
+	}
+	set_transient( $cache, $out, 12 * HOUR_IN_SECONDS );
+	return $out;
+}
+
 /** Reviews typed into Appearance → Memories Of Life, one per line: Name | stars | text. */
 function mol_reviews(): array {
 	$out = [];
 	foreach ( preg_split( '/\R/', mol_opt( 'reviews' ) ) as $line ) {
 		$parts = array_map( 'trim', explode( '|', $line, 3 ) );
 		if ( 3 === count( $parts ) && '' !== $parts[2] ) {
-			$out[] = [ $parts[0], max( 1, min( 5, (int) $parts[1] ) ), $parts[2] ];
+			$out[] = [ 'name' => $parts[0], 'link' => '', 'stars' => max( 1, min( 5, (int) $parts[1] ) ), 'when' => '', 'text' => $parts[2] ];
 		}
 	}
 	return $out;
 }
 
+function mol_stars( int $n ): string {
+	return '<span class="mol-stars" aria-label="' . $n . ' out of 5 stars">' . str_repeat( '★', $n ) . '<span>' . str_repeat( '★', 5 - $n ) . '</span></span>';
+}
+
 add_shortcode( 'mol_reviews', function () {
-	$reviews = mol_reviews();
-	$link    = '<a class="mol-btn mol-btn--ghost" href="' . esc_url( mol_reviews_url() ) . '" target="_blank" rel="noopener">Read our reviews on Google <span class="mol-ext">' . mol_icon( 'arrow', 14 ) . '</span></a>';
+	$g       = mol_google_reviews();
+	$reviews = $g['reviews'] ?? [];
+	$from_g  = (bool) $reviews;
+	if ( ! $reviews ) {
+		$reviews = mol_reviews();
+	}
+	$url  = mol_opt( 'reviews_url' ) ?: ( $g['url'] ?? '' ) ?: mol_maps_url();
+	$link = '<a class="mol-btn mol-btn--ghost" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">Read all reviews on Google <span class="mol-ext">' . mol_icon( 'arrow', 14 ) . '</span></a>';
 	if ( ! $reviews ) {
 		return mol_min( '<section class="mol-reviews is-slim"><div class="mol-wrap"><p class="mol-eyebrow">Google reviews</p>'
 			. '<p class="mol-reviews__lead">Read what families say about Memories Of Life on Google.</p>' . $link . '</div></section>' );
 	}
+	$summary = '';
+	if ( ! empty( $g['rating'] ) && ! empty( $g['count'] ) ) {
+		$summary = '<p class="mol-reviews__score"><strong>' . esc_html( number_format( $g['rating'], 1 ) ) . '</strong> '
+			. mol_stars( (int) round( $g['rating'] ) ) . ' <span>' . esc_html( sprintf( _n( '%s Google review', '%s Google reviews', $g['count'] ), number_format_i18n( $g['count'] ) ) ) . '</span></p>';
+	}
 	$cards = '';
-	foreach ( array_slice( $reviews, 0, 6 ) as [ $name, $stars, $text ] ) {
-		$cards .= '<li><p class="mol-stars" aria-label="' . (int) $stars . ' out of 5 stars">' . str_repeat( '★', $stars ) . '<span>' . str_repeat( '★', 5 - $stars ) . '</span></p>'
-			. '<blockquote>' . esc_html( $text ) . '</blockquote><p class="mol-reviews__name">' . esc_html( $name ) . '</p></li>';
+	foreach ( array_slice( $reviews, 0, 6 ) as $r ) {
+		$text = $r['text'];
+		$more = mb_strlen( $text ) > 320;
+		if ( $more ) {
+			$text = rtrim( mb_substr( $text, 0, 300 ), " ,.;:\n" ) . '…';
+		}
+		$name = esc_html( $r['name'] );
+		if ( $r['link'] ) {
+			$name = '<a href="' . esc_url( $r['link'] ) . '" target="_blank" rel="noopener nofollow">' . $name . '</a>';
+		}
+		$cards .= '<li><p class="mol-reviews__stars">' . mol_stars( $r['stars'] ) . ( $r['when'] ? ' <span class="mol-reviews__when">' . esc_html( $r['when'] ) . '</span>' : '' ) . '</p>'
+			. '<blockquote>' . nl2br( esc_html( $text ) ) . '</blockquote>'
+			. '<p class="mol-reviews__name">' . $name . ( $from_g ? ' <span class="mol-reviews__src">on Google</span>' : '' ) . '</p></li>';
 	}
 	return mol_min( '<section class="mol-section mol-reviews"><div class="mol-wrap">'
 		. mol_heading( 'Google reviews', 'Words from the families we serve', '' )
-		. '<ul class="mol-reviews__grid">' . $cards . '</ul><div class="mol-reviews__more">' . $link . '</div></div></section>' );
+		. $summary . '<ul class="mol-reviews__grid">' . $cards . '</ul><div class="mol-reviews__more">' . $link . '</div></div></section>' );
 } );
 
 // ─────────────────────────────────────────────────────────────────────────────
