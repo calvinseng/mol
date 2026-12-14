@@ -119,5 +119,7 @@ Checked in the browser on desktop (1440px) and mobile (375px), with no sideways 
   - `/porcelain-photos/` — shapes and sizes (brochure pp. 29–30), gold rims, PURA, how to order.
 - **Home**: Memorial Hub band after the collections, and a Google reviews section. Top bar links to the Hub; the nav has a Memorial Hub menu (replacing Our Story, which moved inside it).
 - **Settings** (Appearance → Memories Of Life): parking, virtual tour link, Google reviews link, and reviews to show (one per line: `Name | stars | text`).
-- **Showroom photos**: drop JPGs into `mol-child/assets/img/hub/` (hub-01.jpg …). They fill the Hub gallery and replace the placeholder images.
-- **Still needed from the client**: showroom photos (originals), opening hours, parking details to confirm, Google Business link and reviews, a virtual tour video if any, the open-book "Remembrance — Chapters of Life" plaque photos (originals), and product photos for the Tree of Life keepsake urn K1100 and pendant PD1470.
+- **Showroom photos**: JPGs in `mol-child/assets/img/hub/` (sorted by name). The first is used on the home Hub band and the Hub welcome; the rest fill the Hub gallery once there are two or more. `hub-wall.jpg` is the "Memories" wall band.
+- **Showroom clips**: `mol-child/assets/video/hub-NN.mp4` with a `hub-NN.jpg` poster; captions live in `mol_hub_videos()`. They play muted while on screen; tap to pause.
+- **Google reviews**: pulled from the Places API (New) using `MOL_PLACES_KEY` in wp-config.php (not in git) and the Place ID setting; cached 12 hours.
+- **Still needed from the client**: opening hours, parking details to confirm, the open-book "Remembrance — Chapters of Life" plaque photos (originals), and product photos for the Tree of Life keepsake urn K1100 and pendant PD1470.

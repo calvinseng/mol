@@ -22,6 +22,28 @@ function mol_hub_photos(): array {
 	return array_map( fn( $f ) => 'hub/' . basename( $f ), $files );
 }
 
+/** Short showroom clips in assets/video/hub-NN.mp4, each with a hub-NN.jpg poster. */
+function mol_hub_videos(): array {
+	$labels = [
+		'hub-01' => 'The reflection wall and corridor',
+		'hub-02' => 'Marble and onyx urns',
+		'hub-03' => 'Urns with gilded Buddhist motifs',
+		'hub-04' => 'Contemporary urns',
+	];
+	$files = glob( MOL_DIR . '/assets/video/hub-*.mp4' ) ?: [];
+	sort( $files );
+	$out = [];
+	foreach ( $files as $f ) {
+		$key   = basename( $f, '.mp4' );
+		$out[] = [
+			'src'    => MOL_URI . '/assets/video/' . $key . '.mp4?v=' . filemtime( $f ),
+			'poster' => file_exists( MOL_DIR . '/assets/video/' . $key . '.jpg' ) ? MOL_URI . '/assets/video/' . $key . '.jpg' : '',
+			'label'  => $labels[ $key ] ?? 'Inside The Memorial Hub',
+		];
+	}
+	return $out;
+}
+
 function mol_maps_url(): string {
 	return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Memories Of Life, ' . str_replace( "\n", ', ', mol_opt( 'address' ) ) );
 }
@@ -248,7 +270,8 @@ add_shortcode( 'mol_hub', function () {
 		$cards .= '<li><a href="' . esc_url( $u ) . '"><h3>' . esc_html( $t ) . '</h3><p>' . esc_html( $d ) . '</p><span class="mol-link">View ' . mol_icon( 'arrow', 14 ) . '</span></a></li>';
 	}
 	$gallery = '';
-	foreach ( $photos as $i => $f ) {
+	$rest    = array_slice( $photos, 1 );
+	foreach ( count( $rest ) >= 2 ? $rest : [] as $f ) {
 		$gallery .= '<li><img src="' . mol_img( $f ) . '" alt="The Memorial Hub showroom" loading="lazy" width="900" height="900"></li>';
 	}
 	$embed = '';
@@ -258,6 +281,13 @@ add_shortcode( 'mol_hub', function () {
 		$embed = '<a class="mol-btn" href="' . esc_url( $tour ) . '" target="_blank" rel="noopener">Start the virtual tour</a>';
 	}
 	$hours = mol_opt( 'hours' ) ?: 'By appointment — message us to arrange a time.';
+	$clips = '';
+	foreach ( mol_hub_videos() as $v ) {
+		$clips .= '<li><figure><div class="mol-clips__frame"><video muted loop playsinline preload="none" data-mol-clip'
+			. ( $v['poster'] ? ' poster="' . esc_url( $v['poster'] ) . '"' : '' ) . ' aria-label="' . esc_attr( $v['label'] ) . '">'
+			. '<source src="' . esc_url( $v['src'] ) . '" type="video/mp4"></video></div>'
+			. '<figcaption>' . esc_html( $v['label'] ) . '</figcaption></figure></li>';
+	}
 
 	ob_start();
 	?>
@@ -275,8 +305,12 @@ add_shortcode( 'mol_hub', function () {
 	</section>
 
 	<?php if ( $gallery ) : ?>
-	<section class="mol-gallery"><div class="mol-wrap"><ul class="mol-gallery__grid"><?php echo $gallery; // phpcs:ignore ?></ul></div></section>
+	<section class="mol-gallery"><div class="mol-wrap"><ul class="mol-gallery__grid<?php echo 3 === count( $rest ) ? ' mol-gallery__grid--3' : ''; ?>"><?php echo $gallery; // phpcs:ignore ?></ul></div></section>
 	<?php endif; ?>
+
+	<section class="mol-wall">
+		<figure><img src="<?php echo mol_img( 'hub-wall.jpg' ); ?>" alt="Wall lettering at The Memorial Hub: Memories — let them fill your mind, warm your heart, and lead you through." loading="lazy" width="1600" height="1200"></figure>
+	</section>
 
 	<section class="mol-section mol-explore">
 		<div class="mol-wrap">
@@ -284,6 +318,15 @@ add_shortcode( 'mol_hub', function () {
 			<ul class="mol-cards"><?php echo $cards; // phpcs:ignore ?></ul>
 		</div>
 	</section>
+
+	<?php if ( $clips ) : ?>
+	<section class="mol-section mol-clips">
+		<div class="mol-wrap">
+			<?php echo mol_heading( 'Inside The Memorial Hub', 'Take a look around', 'A few moments from our showroom — the reflection wall, and the urns you can see and hold when you visit.' ); ?>
+			<ul class="mol-clips__grid"><?php echo $clips; // phpcs:ignore ?></ul>
+		</div>
+	</section>
+	<?php endif; ?>
 
 	<?php if ( $embed ) : ?>
 	<section class="mol-section mol-tour"><div class="mol-wrap"><?php echo mol_heading( 'Virtual tour', 'Look around before you visit', '' ) . $embed; // phpcs:ignore ?></div></section>
@@ -439,6 +482,7 @@ add_shortcode( 'mol_ias_page', function () {
 			<figure class="mol-story__img mol-tol"><img src="<?php echo mol_img( 'tol-banner.jpg' ); ?>" alt="Tree of Life keepsake pendant in green enamel and gold, on a stone in a garden" loading="lazy" width="1024" height="670"></figure>
 			<div class="mol-story__copy">
 				<?php echo mol_heading( 'Optional keepsakes', 'A little part of them, <em>always with you</em>', '', 'h2', 'left' ); ?>
+				<blockquote class="mol-pullquote"><p>A part of them, forever with you — in every keepsake, their love lives on.</p><cite>From the wall at The Memorial Hub</cite></blockquote>
 				<p><b>Tree of Life.</b> Our Tree of Life collection was made for families who choose inland scattering — a symbol of strength, growth and lasting connection. In 925 silver, as a keepsake urn, an ashes pendant and an ashes bead, each holds a small portion of ashes safely.</p>
 				<p><b>Golden Flowers art glass.</b> A little of the ashes can also be fused into art glass and set into a necklace, bracelet, ring or bead, in dozens of colours.</p>
 				<div class="mol-actions">

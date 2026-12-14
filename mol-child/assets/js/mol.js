@@ -168,6 +168,26 @@
 	});
 
 	/* ── Book a visit: compose a WhatsApp message (nothing is stored on the site) ── */
+	/* ── Showroom clips: play while on screen, tap to pause ───────────── */
+	var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	$$('video[data-mol-clip]').forEach(function (v) {
+		var frame = v.parentNode, held = calm;
+		var mark = function () { frame.classList.toggle('is-paused', v.paused); };
+		v.addEventListener('play', mark);
+		v.addEventListener('pause', mark);
+		mark();
+		frame.addEventListener('click', function () {
+			if (v.paused) { held = false; v.play().catch(function () {}); } else { held = true; v.pause(); }
+		});
+		if (!('IntersectionObserver' in window)) return;
+		new IntersectionObserver(function (es) {
+			es.forEach(function (e) {
+				if (e.isIntersecting && !held) v.play().catch(function () {});
+				else if (!e.isIntersecting && !v.paused) v.pause();
+			});
+		}, { threshold: 0.35 }).observe(v);
+	});
+
 	/* ── Carousel (reviews) ────────────────────────────────────────────── */
 	$$('[data-mol-carousel]').forEach(function (box) {
 		var track = $('.mol-carousel__track', box), prev = $('.is-prev', box), next = $('.is-next', box), dots = $('.mol-carousel__dots', box);

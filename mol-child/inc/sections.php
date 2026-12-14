@@ -305,6 +305,7 @@ add_shortcode( 'mol_jewellery', function () {
 			<div class="mol-story__copy">
 				<?php echo mol_heading( 'Keepsake jewellery', 'Keep your loved one <em>close to your heart</em>', '', 'h2', 'left' ); ?>
 				<p>Each pendant and charm holds a small sealed chamber for a portion of ashes, a lock of hair or a little soil from a place that mattered. Worn every day, quietly — a memory you can carry.</p>
+				<blockquote class="mol-pullquote"><p>A part of them, forever with you — in every keepsake, their love lives on.</p><cite>From the wall at The Memorial Hub</cite></blockquote>
 				<ul class="mol-ticks">
 					<li><?php echo mol_icon( 'check', 18 ); ?> We fill and seal your keepsake for you</li>
 					<li><?php echo mol_icon( 'check', 18 ); ?> Sterling, gold-tone and stainless steel finishes</li>
