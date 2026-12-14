@@ -147,7 +147,7 @@ add_shortcode( 'mol_reviews', function () {
 			. mol_stars( (int) round( $g['rating'] ) ) . ' <span>' . esc_html( sprintf( _n( '%s Google review', '%s Google reviews', $g['count'] ), number_format_i18n( $g['count'] ) ) ) . '</span></p>';
 	}
 	$cards = '';
-	foreach ( array_slice( $reviews, 0, 6 ) as $r ) {
+	foreach ( array_slice( $reviews, 0, 9 ) as $r ) {
 		$text = $r['text'];
 		$more = mb_strlen( $text ) > 320;
 		if ( $more ) {
@@ -163,7 +163,13 @@ add_shortcode( 'mol_reviews', function () {
 	}
 	return mol_min( '<section class="mol-section mol-reviews"><div class="mol-wrap">'
 		. mol_heading( 'Google reviews', 'Words from the families we serve', '' )
-		. $summary . '<ul class="mol-reviews__grid">' . $cards . '</ul><div class="mol-reviews__more">' . $link . '</div></div></section>' );
+		. $summary
+		. '<div class="mol-carousel" data-mol-carousel>'
+		. '<button class="mol-carousel__btn is-prev" type="button" aria-label="Previous reviews">' . mol_icon( 'chev', 18 ) . '</button>'
+		. '<ul class="mol-reviews__grid mol-carousel__track" tabindex="0" aria-label="Google reviews">' . $cards . '</ul>'
+		. '<button class="mol-carousel__btn is-next" type="button" aria-label="Next reviews">' . mol_icon( 'chev', 18 ) . '</button>'
+		. '<div class="mol-carousel__dots" aria-hidden="true"></div></div>'
+		. '<div class="mol-reviews__more">' . $link . '</div></div></section>' );
 } );
 
 // ─────────────────────────────────────────────────────────────────────────────

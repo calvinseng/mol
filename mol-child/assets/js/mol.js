@@ -168,6 +168,44 @@
 	});
 
 	/* ── Book a visit: compose a WhatsApp message (nothing is stored on the site) ── */
+	/* ── Carousel (reviews) ────────────────────────────────────────────── */
+	$$('[data-mol-carousel]').forEach(function (box) {
+		var track = $('.mol-carousel__track', box), prev = $('.is-prev', box), next = $('.is-next', box), dots = $('.mol-carousel__dots', box);
+		var step = function () { var li = track.children[0]; return li ? li.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 18) : track.clientWidth; };
+		var perView = function () { return Math.max(1, Math.round((track.clientWidth + 18) / step())); };
+		var pages = function () { return Math.max(1, Math.ceil(track.children.length / perView())); };
+		var max = function () { return track.scrollWidth - track.clientWidth; };
+		function go(i) { track.scrollLeft = Math.min(i * perView() * step(), max()); }
+		function sync() {
+			var n = pages(), m = max();
+			box.classList.toggle('is-scrollable', m > 4);
+			var cur = track.scrollLeft >= m - 4 ? n - 1 : Math.round(track.scrollLeft / (perView() * step()));
+			prev.disabled = track.scrollLeft <= 4;
+			next.disabled = track.scrollLeft >= m - 4;
+			if (dots.children.length !== n) {
+				while (dots.firstChild) dots.removeChild(dots.firstChild);
+				for (var i = 0; i < n; i++) {
+					var b = document.createElement('button');
+					b.type = 'button';
+					b.tabIndex = -1;
+					b.addEventListener('click', go.bind(null, i));
+					dots.appendChild(b);
+				}
+			}
+			$$('button', dots).forEach(function (b, i) { b.classList.toggle('is-on', i === cur); });
+		}
+		prev.addEventListener('click', function () { track.scrollLeft -= perView() * step(); });
+		next.addEventListener('click', function () { track.scrollLeft += perView() * step(); });
+		track.addEventListener('keydown', function (e) {
+			if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+			if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+		});
+		var raf;
+		track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+		window.addEventListener('resize', sync);
+		sync();
+	});
+
 	$$('form[data-mol-book]').forEach(function (form) {
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
@@ -190,7 +228,7 @@
 
 	/* ── Reveal on scroll ──────────────────────────────────────────────── */
 	if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		var targets = $$('.mol-head, .mol-tiles > li, .mol-needs__grid > li, .mol-cards > li, .mol-shapes__grid > li, .mol-reviews__grid > li, .mol-faith__grid > li, .mol-service, .mol-steps > li, .mol-story__grid > *, .mol-quote blockquote, .mol-prose__grid > *, .mol-cta__grid > *, .mol-grid--4 > li');
+		var targets = $$('.mol-head, .mol-tiles > li, .mol-needs__grid > li, .mol-cards > li, .mol-shapes__grid > li, .mol-faith__grid > li, .mol-service, .mol-steps > li, .mol-story__grid > *, .mol-quote blockquote, .mol-prose__grid > *, .mol-cta__grid > *, .mol-grid--4 > li');
 		var io = new IntersectionObserver(function (entries) {
 			entries.forEach(function (en) {
 				if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
