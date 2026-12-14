@@ -19,6 +19,8 @@ pdftoppm -r 300 -f 2 -l 5 -jpeg "photos/Keepsake jewellery & urn catalogue /Keep
 B="photos/Plaque & urn brochure/MOL Brochure Plaque & Urn Engraving_2024SJ.pdf"
 pdftoppm -r 300 -jpeg -f 7 -l 7 "$B" dev/data/brochure-plaque; pdftoppm -r 300 -jpeg -f 29 -l 37 "$B" dev/data/brochure-plaque
 python3 dev/scripts/build_catalogue.py          # → dev/data/catalogue.json + dev/data/img/ + theme scene images
+# Keepsake jewellery photos are the supplier originals from loveurns.com (dev/data/loveurns.json → dev/data/img/lu-*.jpg);
+# to apply only those images: wp eval-file dev/scripts/jewel-images.php
 cd dev
 docker compose exec -T cli wp eval-file /import/dev/scripts/setup.php
 docker compose exec -T cli wp eval-file /import/dev/scripts/import.php   # idempotent by SKU
@@ -86,7 +88,7 @@ Already done locally:
 | Checkout | Classic checkout restyled for the dark theme. PayNow (UEN 201916068R) and pay-at-showroom are on. Delivery by Lalamove or Speedy (charge confirmed after ordering), or collect from the showroom. |
 | Services | Menu and category in the client's order: Exhumation, Sea Burial, Inland Ash Scattering, Opening Ceremony Plaque, Commemorative Plaque, Monk Prayer Services, Removal of Niches. All enquiry-only except ash scattering. Service pages have their own enquiry text, reassurances and “Speak with us” section. |
 | Plaques | Menu: Columbarium Marble, Italian Porcelain (with Polistampa shapes, PURA and design templates), **PURA ultra-thin photoceramic**, and the two commission plaques |
-| Art glass jewellery | Browsed on **GoldenFlower** (goldenflower.com.sg): linked from the Keepsake Jewellery menu, the home jewellery section, and a band on every keepsake jewellery page |
+| Art glass jewellery | Browsed on **GoldenFlower** (goldenflower.com.sg/en/): linked from the Keepsake Jewellery menu, the home jewellery section, and a band on every keepsake jewellery page |
 | Pages | Our Story, Contact |
 
 Checked in the browser on desktop (1440px) and mobile (375px), with no sideways scroll. Placed test order #762: the note (“Please fill with ashes…”) came through on the order, and free delivery applied.

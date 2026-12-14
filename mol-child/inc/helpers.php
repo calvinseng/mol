@@ -194,7 +194,7 @@ function mol_sku_link( string $sku, string $fallback_cat = '' ): string {
 
 /** GoldenFlower partner catalogue, where the art-glass keepsake jewellery range is browsed. */
 function mol_artglass_url(): string {
-	return 'https://goldenflower.com.sg/en/partner-catalog/';
+	return 'https://goldenflower.com.sg/en/';
 }
 
 /** target/rel attributes for links that leave the site. */

@@ -548,6 +548,15 @@ SV_ORDER = ['EXH', 'SEA', 'IAS', 'OCP', 'CMP', 'MNK', 'NIC']
 products = [p for p in products if p['sku'] not in SV_ORDER] + sorted(
     (p for p in products if p['sku'] in SV_ORDER), key=lambda p: SV_ORDER.index(p['sku']))
 
+# Keepsake jewellery: the supplier's own product photos (loveurns.com, fetched into dev/data/img as lu-*.jpg)
+# replace the low-res brochure crops wherever the SKU matches.
+LU = os.path.join(OUT, 'loveurns.json')
+if os.path.exists(LU):
+    lu = json.load(open(LU))
+    for p in products:
+        if p['sku'] in lu:
+            p['images'] = lu[p['sku']]['images']
+
 with open(os.path.join(OUT, 'catalogue.json'), 'w') as fh:
     json.dump(products, fh, indent=1, ensure_ascii=False)
 
