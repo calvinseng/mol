@@ -183,7 +183,7 @@ add_shortcode( 'mol_footer', function () {
 				</ul></nav>
 				<div class="mol-foot__col"><h2>Speak with us</h2><ul class="mol-foot__contact">
 					<?php if ( $phone ) : ?><li><?php echo mol_icon( 'phone', 16 ); ?><a href="<?php echo esc_attr( mol_tel( $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a></li><?php endif; ?>
-					<?php if ( $mobile ) : ?><li><?php echo mol_icon( 'whatsapp', 16 ); ?><a href="<?php echo esc_url( mol_wa() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $mobile ); ?> (WhatsApp)</a></li><?php endif; ?>
+					<?php if ( $mobile ) : ?><li><?php echo mol_icon( 'whatsapp', 16 ); ?><a href="<?php echo esc_url( mol_wa() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( preg_replace( '/\D/', '', $mobile ) === preg_replace( '/\D/', '', (string) $phone ) ? 'WhatsApp us' : $mobile . ' (WhatsApp)' ); ?></a></li><?php endif; ?>
 					<?php if ( $email ) : ?><li><?php echo mol_icon( 'mail', 16 ); ?><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></li><?php endif; ?>
 					<li><?php echo mol_icon( 'pin', 16 ); ?><span><?php echo $addr ? nl2br( esc_html( $addr ) ) : 'Showroom visits by appointment'; ?></span></li>
 					<?php if ( mol_opt( 'hours' ) ) : ?><li><?php echo mol_icon( 'clock', 16 ); ?><span><?php echo esc_html( mol_opt( 'hours' ) ); ?></span></li><?php endif; ?>
@@ -495,7 +495,7 @@ add_shortcode( 'mol_contact', function () {
 	$addr   = mol_opt( 'address' );
 	$cards  = [];
 	if ( $phone ) {
-		$cards[] = [ 'phone', 'Call the office', $phone, mol_tel( $phone ) ];
+		$cards[] = [ 'phone', 'Call us', $phone, mol_tel( $phone ) ];
 	}
 	if ( mol_opt( 'whatsapp' ) ) {
 		$cards[] = [ 'whatsapp', 'WhatsApp', $mobile ?: 'Message us', mol_wa( 'Hello Memories Of Life, ' ) ];

@@ -70,7 +70,8 @@ function mol_wa( string $text = '' ): string {
 }
 
 function mol_tel( string $number ): string {
-	return 'tel:+65' . preg_replace( '/\D/', '', $number );
+	$d = preg_replace( '/\D/', '', $number );
+	return 'tel:+' . ( 10 === strlen( $d ) && 0 === strpos( $d, '65' ) ? $d : '65' . $d );
 }
 
 /** Ornamental divider echoing the “~ … ~” of the logo strapline. */
