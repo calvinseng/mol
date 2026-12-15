@@ -780,6 +780,9 @@ body.mol-locked { overflow: hidden; }
 .mol-needs__links a:hover { color: var(--mol-sky); }
 @media (max-width: 960px) { .mol-needs__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .mol-needs__grid { grid-template-columns: 1fr; } }
+.mol-partners__grid { grid-template-columns: 1fr 1fr; }
+.mol-needs__grid .mol-partners__sub { margin: -4px 0 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mol-teal); }
+@media (max-width: 600px) { .mol-partners__grid { grid-template-columns: 1fr; } }
 
 .mol-compare { background: var(--mol-surface); }
 .mol-compare__scroll { overflow-x: auto; }

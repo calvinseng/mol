@@ -51,9 +51,23 @@ foreach ( $map as $sku => $row ) {
 	foreach ( array_diff( $old, $ids ) as $aid ) {
 		$src = (string) get_post_meta( $aid, '_mol_src', true );
 		if ( 0 === strpos( $src, 'jewel-' ) ) {
+			// Category thumbnails that used this crop move to the product's new photo.
+			foreach ( get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'meta_key' => 'thumbnail_id', 'meta_value' => $aid, 'fields' => 'ids' ] ) as $tid ) {
+				update_term_meta( $tid, 'thumbnail_id', $ids[0] );
+			}
 			wp_delete_attachment( $aid, true );
 		}
 	}
 	++$done;
+}
+// Repair jewellery category thumbnails left pointing at deleted crops (same picks as setup.php).
+foreach ( [ 'keepsake-jewellery' => 'PD1290', 'pendants' => 'PD1201', 'bracelet-charms' => 'BD2121' ] as $slug => $sku ) {
+	$t   = get_term_by( 'slug', $slug, 'product_cat' );
+	$cur = $t ? (int) get_term_meta( $t->term_id, 'thumbnail_id', true ) : 0;
+	$pid = wc_get_product_id_by_sku( $sku );
+	if ( $t && $pid && ( ! $cur || ! get_post( $cur ) ) ) {
+		update_term_meta( $t->term_id, 'thumbnail_id', get_post_thumbnail_id( $pid ) );
+		WP_CLI::log( "thumbnail fixed: $slug" );
+	}
 }
 WP_CLI::success( "$done products updated" );

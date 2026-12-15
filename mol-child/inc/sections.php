@@ -79,6 +79,9 @@ function mol_nav_tree(): array {
 				[ 'Family Guidance Centre', home_url( '/family-guidance/' ) ],
 				[ 'Our Story', home_url( '/our-story/' ) ],
 			],
+			'For professionals' => [
+				[ 'Professional Partnerships', home_url( '/partnerships/' ) ],
+			],
 		] ],
 	];
 }
@@ -170,13 +173,13 @@ add_shortcode( 'mol_footer', function () {
 			<div class="mol-foot__top">
 				<div class="mol-foot__brand">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Memories Of Life — home"><?php echo mol_logo(); ?></a>
-					<p>Memorial specialists in Singapore. We make columbarium marble plaques and supply cremation urns, keepsake jewellery, porcelain photos and Italian memorial plaques — with care, and without hurry.</p>
+					<p>Third-generation memorial specialists in Singapore. We make columbarium marble plaques and supply cremation urns, keepsake jewellery, porcelain photos and Italian memorial plaques — with care, and without hurry.</p>
 				</div>
 				<nav class="mol-foot__col" aria-label="Collections"><h2>Collections</h2><ul>
 					<?php echo $link( 'Marble & Onyx Urns', mol_cat_link( 'marble-onyx-urns' ) ) . $link( 'Italian Designer Urns', mol_cat_link( 'italian-designer-urns' ) ) . $link( 'Contemporary Urns', mol_cat_link( 'contemporary-urns' ) ) . $link( 'Keepsake Urns', mol_cat_link( 'keepsake-urns' ) ) . $link( 'Keepsake Jewellery', mol_cat_link( 'keepsake-jewellery' ) ); ?>
 				</ul></nav>
 				<nav class="mol-foot__col" aria-label="Services"><h2>Services</h2><ul>
-					<?php echo $link( 'Columbarium Marble Plaques', mol_cat_link( 'memorial-plaques' ) ) . $link( 'Italian Porcelain Plaques', mol_cat_link( 'memorial-plaques' ) ) . $link( 'Inland Ash Scattering', mol_cat_link( 'memorial-services' ) ) . $link( 'Our Story', home_url( '/our-story/' ) ) . $link( 'Contact', home_url( '/contact/' ) ); ?>
+					<?php echo $link( 'Columbarium Marble Plaques', mol_cat_link( 'memorial-plaques' ) ) . $link( 'Italian Porcelain Plaques', mol_cat_link( 'memorial-plaques' ) ) . $link( 'Inland Ash Scattering', home_url( '/inland-ash-scattering/' ) ) . $link( 'Our Story', home_url( '/our-story/' ) ) . $link( 'Professional Partnerships', home_url( '/partnerships/' ) ) . $link( 'Contact', home_url( '/contact/' ) ); ?>
 				</ul></nav>
 				<div class="mol-foot__col"><h2>Speak with us</h2><ul class="mol-foot__contact">
 					<?php if ( $phone ) : ?><li><?php echo mol_icon( 'phone', 16 ); ?><a href="<?php echo esc_attr( mol_tel( $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a></li><?php endif; ?>
@@ -384,9 +387,9 @@ add_shortcode( 'mol_services', function () {
 					</div>
 				</article>
 				<article class="mol-service">
-					<figure><img src="<?php echo mol_img( 'scene-garden.jpg' ); ?>" alt="Garden of Peace at Mandai" loading="lazy" width="800" height="600"></figure>
+					<figure><img src="<?php echo mol_img( 'scene-garden.jpg' ); ?>" alt="The Garden of Serenity at Mandai" loading="lazy" width="800" height="600"></figure>
 					<div>
-						<p class="mol-eyebrow">Garden of Peace, Mandai</p>
+						<p class="mol-eyebrow">Garden of Peace · Garden of Serenity</p>
 						<h3>Inland ash scattering</h3>
 						<p>From the application at the wake to guiding your family on the day, we handle each step — including ash collection and complimentary storage. The NEA scattering fee is included.</p>
 						<a class="mol-link" href="<?php echo esc_url( home_url( '/inland-ash-scattering/' ) ); ?>">What the package includes <?php echo mol_icon( 'arrow', 16 ); ?></a>
@@ -470,11 +473,14 @@ add_shortcode( 'mol_story', function () {
 		<div class="mol-wrap mol-prose__grid">
 			<figure class="mol-arch"><img src="<?php echo mol_img( 'scene-princess.jpg' ); ?>" alt="A keepsake urn displayed in a calm, light living room" loading="lazy" width="1200" height="900"></figure>
 			<div>
-				<p class="mol-eyebrow">Who we are</p>
-				<h2 class="mol-title">An established memorial specialist</h2>
-				<p>Memories Of Life Pte Ltd is a memorial specialist in Singapore. We manufacture and supply columbarium marble plaques, and offer a wide range of distinctive cremation urns, keepsake jewellery, porcelain photos and Italian memorial plaque designs.</p>
-				<p>As an authorised NEA contractor for columbarium and burial services, we also help families with arrangements such as inland ash scattering at the Garden of Peace — so there is one trusted team to turn to.</p>
-				<p>We believe a memorial should feel personal. That is why we carve in natural stone, work with Italian artisans, and take the time to get every name, date and verse exactly right.</p>
+				<p class="mol-eyebrow">Our story</p>
+				<h2 class="mol-title">A legacy of craftsmanship, <em>compassion &amp; innovation</em></h2>
+				<p>From our humble beginnings as Chua Chu Kang Marble Co., a family-run business specialising in traditional marble plaques and tombstone craftsmanship, we have evolved into Memories Of Life Pte Ltd, a third-generation memorial specialist in Singapore.</p>
+				<p>Through the generations, our commitment has remained unchanged — to honour every life with dignity, respect and exceptional craftsmanship.</p>
+				<p>Today, we bring together traditional expertise, modern technology, international craftsmanship and personalised memorial solutions to help families preserve their most precious memories.</p>
+				<p>From handcrafted memorial plaques and Italian porcelain photography to contemporary cremation urns and meaningful keepsake jewellery, every creation reflects our dedication to quality and compassionate care.</p>
+				<p>We believe that our work is more than creating memorials. It is about preserving stories, celebrating lives and keeping legacies alive for generations to come.</p>
+				<blockquote class="mol-pullquote"><p>Memories Of Life — A Legacy Lives Forever.</p></blockquote>
 			</div>
 		</div>
 	</section>

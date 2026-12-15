@@ -363,7 +363,7 @@ add_shortcode( 'mol_guide', function () {
 			'You will need an urn that fits the niche, and a plaque for the niche front with the name, dates and a portrait. Tell us the columbarium and we will check the niche size for you.',
 			[ $a( 'Cremation urns', mol_cat_link( 'cremation-urns' ) ), $a( 'Columbarium plaques', mol_cat_link( 'memorial-plaques' ) ), $a( 'Porcelain photos', mol_page_url( 'porcelain-photos' ) ) ] ],
 		[ 'scatter', 'We plan to scatter the ashes',
-			'Inland ash scattering at the Garden of Peace, or a sea burial. Many families keep a small portion in a keepsake before the scattering, so there is still something to hold on to.',
+			'Inland ash scattering at the Garden of Peace or the Garden of Serenity, or a sea burial. Many families keep a small portion in a keepsake before the scattering, so there is still something to hold on to.',
 			[ $a( 'Inland ash scattering', mol_page_url( 'inland-ash-scattering' ) ), $a( 'Sea burial', mol_sku_link( 'SEA', 'memorial-services' ) ), $a( 'Keepsake jewellery', mol_cat_link( 'keepsake-jewellery' ) ) ] ],
 		[ 'home', 'We would like to keep them at home',
 			'A home urn can be as quiet or as personal as you wish — carved stone, an Italian design, or an urn engraved with a name and a few words.',
@@ -438,7 +438,7 @@ add_shortcode( 'mol_ias_page', function () {
 		[ 'At the wake', 'A member of our team meets your family at the funeral wake and makes the inland scattering application.' ],
 		[ 'Ash collection', 'We collect the cremated remains and have them pulverised on your behalf — your family does not need to wait at the Mandai collection centre.' ],
 		[ 'Prepared for scattering', 'The ashes are transferred into the canister for scattering. If the appointment is on another day, we store it for you at no charge.' ],
-		[ 'To the Garden of Peace', 'We bring the canister to the Garden of Peace, where our staff meet your family.' ],
+		[ 'To the garden', 'We bring the canister to the Garden of Peace (Choa Chu Kang) or the Garden of Serenity (Mandai), where our staff meet your family.' ],
 		[ 'Beside you on the day', 'We guide your family gently through the scattering, so you can be fully present.' ],
 	] );
 	$jewels = wc_get_products( [ 'status' => 'publish', 'limit' => 4, 'include' => array_filter( array_map( 'wc_get_product_id_by_sku', [ 'BD2121', 'PD1201', 'PD1020', 'BD2092' ] ) ) ] );
@@ -450,14 +450,14 @@ add_shortcode( 'mol_ias_page', function () {
 	?>
 	<section class="mol-section mol-story">
 		<div class="mol-wrap mol-story__grid">
-			<figure class="mol-arch mol-story__img"><img src="<?php echo mol_img( 'ias-garden.jpg' ); ?>" alt="Garden paths at the Garden of Peace, Mandai" loading="lazy" width="1000" height="1200"></figure>
+			<figure class="mol-arch mol-story__img"><img src="<?php echo mol_img( 'ias-garden.jpg' ); ?>" alt="Garden paths at the Garden of Serenity, Mandai" loading="lazy" width="1000" height="1200"></figure>
 			<div class="mol-story__copy">
-				<?php echo mol_heading( 'Garden of Peace, Mandai', 'Returned to the earth, <em>in a place of calm</em>', '', 'h2', 'left' ); ?>
-				<p>The Garden of Peace at Mandai is Singapore’s dedicated garden for inland ash scattering — a quiet, landscaped space where ashes are gently returned to the earth among trees and stones.</p>
+				<?php echo mol_heading( 'Garden of Peace · Garden of Serenity', 'Returned to the earth, <em>in a place of calm</em>', '', 'h2', 'left' ); ?>
+				<p>Singapore has two dedicated gardens for inland ash scattering: the Garden of Peace at Choa Chu Kang and the Garden of Serenity at Mandai — quiet, landscaped spaces where ashes are gently returned to the earth among trees and stones.</p>
 				<p>Memories Of Life is an authorised NEA contractor. Our complete package takes care of every step, from the application at the wake to the scattering itself, so your family can focus on saying goodbye.</p>
 				<?php echo mol_ticks( [ 'NEA scattering fee included', 'Ash collection and pulverisation handled for you', 'Complimentary storage until the scattering day', 'Our staff with your family at the garden' ] ); // phpcs:ignore ?>
 				<div class="mol-actions">
-					<?php echo mol_wa_btn( 'Arrange inland scattering', 'Hello Memories Of Life, I would like to arrange inland ash scattering at the Garden of Peace.' ); // phpcs:ignore ?>
+					<?php echo mol_wa_btn( 'Arrange inland scattering', 'Hello Memories Of Life, I would like to arrange inland ash scattering.' ); // phpcs:ignore ?>
 					<a class="mol-btn mol-btn--ghost" href="<?php echo esc_attr( mol_tel( mol_opt( 'phone' ) ) ); ?>"><?php echo mol_icon( 'phone', 18 ); ?> Call <?php echo esc_html( mol_opt( 'phone' ) ); ?></a>
 				</div>
 			</div>
@@ -564,4 +564,64 @@ add_shortcode( 'mol_porcelain', function () {
 	</section>
 	<?php
 	return mol_min( ob_get_clean() ) . do_shortcode( '[mol_contact_band]' );
+} );
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Professional Partnerships (funeral directors, churches, columbaria, corporates, distributors)
+// ─────────────────────────────────────────────────────────────────────────────
+
+add_shortcode( 'mol_partners', function () {
+	$a     = fn( string $label, string $url ) => '<a href="' . esc_url( $url ) . '"' . mol_ext( $url ) . '>' . esc_html( $label ) . ' ' . mol_icon( 'arrow', 14 ) . '</a>';
+	$segs  = [
+		[ 'funeral', 'Funeral service providers', 'Memorial products and coordinated fulfilment',
+			'Offer your families urns, keepsakes, plaques and porcelain photos without holding stock. We supply, personalise and deliver to the wake, the columbarium or the family’s home — on your schedule, under your care.',
+			[ $a( 'Cremation urns', mol_cat_link( 'cremation-urns' ) ), $a( 'Keepsakes', mol_cat_link( 'keepsake-jewellery' ) ), $a( 'Inland ash scattering', mol_page_url( 'inland-ash-scattering' ) ) ] ],
+		[ 'churches', 'Churches & columbarium operators', 'Customised columbarium plaques',
+			'Niche plaques made to your columbarium’s size, stone and lettering standards, with porcelain portraits and installation on site. We keep your templates on file so every family’s plaque matches.',
+			[ $a( 'Columbarium plaques', mol_cat_link( 'memorial-plaques' ) ), $a( 'Porcelain photos', mol_page_url( 'porcelain-photos' ) ), $a( 'Removal of niches', mol_sku_link( 'NIC', 'memorial-services' ) ) ] ],
+		[ 'corporate', 'Corporate organisations', 'Commemorative and opening ceremony plaques',
+			'Foundation stones, opening ceremony and donor plaques, and commemorative tablets in marble, granite or metal — designed, engraved and installed by our own team.',
+			[ $a( 'Opening ceremony plaques', mol_sku_link( 'OCP', 'memorial-services' ) ), $a( 'Commemorative plaques', mol_sku_link( 'CMP', 'memorial-services' ) ) ] ],
+		[ 'distributors', 'Memorial product distributors', 'Product supply and collaborations',
+			'Trade supply of urns, keepsakes and plaques, and collaborations on new memorial products for Singapore and the region. Talk to us about ranges, volumes and co-branded work.',
+			[ $a( 'Browse the collection', wc_get_page_permalink( 'shop' ) ), $a( 'Visit the Memorial Hub', mol_page_url( 'memorial-hub' ) ) ] ],
+	];
+	$cards = '';
+	foreach ( $segs as $i => [ $id, $t, $sub, $d, $links ] ) {
+		$cards .= '<li id="' . esc_attr( $id ) . '"><span class="mol-step__n">' . ( $i + 1 ) . '</span><h3>' . esc_html( $t ) . '</h3>'
+			. '<p class="mol-partners__sub">' . esc_html( $sub ) . '</p><p>' . esc_html( $d ) . '</p><p class="mol-needs__links">' . implode( '', $links ) . '</p></li>';
+	}
+	$why = mol_split( 'hub/01-showroom.jpg', 'Inside the Memorial Hub showroom in Boon Lay',
+		mol_heading( 'Why partner with us', 'Three generations of <em>memorial craftsmanship</em>', '', 'h2', 'left' )
+		. '<p>From Chua Chu Kang Marble Co. to Memories Of Life, our family has made memorial plaques in Singapore for three generations. We manufacture our own columbarium plaques and work with artisans in Italy for porcelain and designer urns.</p>'
+		. mol_ticks( [ 'Our own plaque workshop — layouts, proofs and engraving in-house', 'Authorised NEA contractor for columbarium and burial services', 'Italian porcelain plaques and photos, fired to last', 'A showroom where your families can see every option', 'One point of contact, with clear timelines and proofs' ] )
+	);
+	$steps = mol_steps_list( [
+		[ 'Tell us your needs', 'The kind of work, rough volumes and any standards we should follow.' ],
+		[ 'Meet at the Memorial Hub', 'See the range, materials and finishes, and agree on templates.' ],
+		[ 'Agree on terms', 'Trade pricing, lead times and how orders and proofs will reach us.' ],
+		[ 'We fulfil, you stay in touch', 'Each order is made, proofed and delivered or installed — with updates along the way.' ],
+	] );
+	$msg = 'Hello Memories Of Life, I would like to discuss a professional partnership.';
+	ob_start();
+	?>
+	<section class="mol-section mol-needs mol-partners">
+		<div class="mol-wrap">
+			<?php echo mol_heading( 'Who we work with', 'A trusted memorial partner', 'Alongside the families we serve directly, we work with funeral directors, churches, columbarium operators and organisations across Singapore.' ); ?>
+			<ul class="mol-needs__grid mol-partners__grid"><?php echo $cards; // phpcs:ignore ?></ul>
+		</div>
+	</section>
+	<?php echo $why; // phpcs:ignore ?>
+	<section class="mol-section mol-process">
+		<div class="mol-wrap"><?php echo mol_heading( 'Working together', 'How a partnership begins', 'Simple to start, and easy to grow.' ) . $steps; // phpcs:ignore ?></div>
+	</section>
+	<?php
+	$email = mol_opt( 'email' );
+	$cta   = '<section class="mol-section mol-cta" id="enquire"><div class="mol-wrap mol-cta__grid"><div>'
+		. mol_heading( 'Partner enquiries', 'Let’s talk', 'Tell us a little about your organisation and what you are looking for. Our team will get back to you within one working day.', 'h2', 'left' )
+		. '</div><div class="mol-cta__actions">' . mol_wa_btn( 'WhatsApp ' . mol_opt( 'mobile' ), $msg )
+		. '<a class="mol-btn mol-btn--ghost" href="' . esc_attr( mol_tel( mol_opt( 'phone' ) ) ) . '">' . mol_icon( 'phone', 18 ) . ' Call ' . esc_html( mol_opt( 'phone' ) ) . '</a>'
+		. ( $email ? '<a class="mol-link" href="' . esc_url( 'mailto:' . $email . '?subject=' . rawurlencode( 'Partnership enquiry' ) ) . '">' . esc_html( $email ) . ' ' . mol_icon( 'arrow', 14 ) . '</a>' : '' )
+		. '</div></div></section>';
+	return mol_min( ob_get_clean() . $cta );
 } );
